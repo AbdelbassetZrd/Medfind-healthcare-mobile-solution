@@ -1,0 +1,2 @@
+C:/src/mobile_repo/android/app/.cxx/Debug/47544d68/x86_64/CMakeFiles/edit_cache.dir
+C:/src/mobile_repo/android/app/.cxx/Debug/47544d68/x86_64/CMakeFiles/rebuild_cache.dir

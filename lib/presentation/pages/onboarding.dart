@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:medifind/navigation_bar.dart';
 import 'package:medifind/presentation/pages/signin.dart';
-import '../../onboarding_data.dart';
+import 'package:medifind/presentation/pages/signup.dart';
+import '../../static/onboarding_data.dart';
 
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
@@ -147,7 +149,11 @@ class _OnboardingState extends State<Onboarding> {
             ),
             ElevatedButton(
               onPressed: () {
-                if (currentIndex == contents.length - 1) {}
+                if (currentIndex == contents.length - 1) { Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => NavigationBarExample(),
+                    ));}
                 _controller!.nextPage(
                     duration: const Duration(milliseconds: 500),
                     curve: Curves.easeInOut);

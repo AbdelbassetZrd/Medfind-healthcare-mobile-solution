@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:medifind/navigation_bar.dart';
+import 'package:medifind/presentation/pages/navigation_bar.dart';
 import 'package:medifind/presentation/pages/signin.dart';
-import 'package:medifind/presentation/pages/signup.dart';
 import '../../static/onboarding_data.dart';
 
 class Onboarding extends StatefulWidget {

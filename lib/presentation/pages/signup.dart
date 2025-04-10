@@ -53,7 +53,10 @@ class _LoginState extends State<Signup> {
                       margin: EdgeInsets.only(bottom: 20),
                       height: 40,
                       width: double.infinity,
-                      child: Ebotton(text: "Create Your Account"),
+                      child: Ebotton(
+                        text: "Create Your Account",
+                        navigation: Signup(),
+                      ),
                     ),
                     Tbotton(
                       text: "I Already Have Account",

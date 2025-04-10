@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:medifind/presentation/pages/navigation_bar.dart';
+import 'package:medifind/presentation/pages/forgotpassword.dart';
+import 'package:medifind/presentation/pages/onboarding.dart';
 import 'package:medifind/presentation/pages/signup.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/presentation/widgets/textfieldapp.dart';
@@ -64,7 +67,10 @@ class _LoginState extends State<Signin> {
                       margin: EdgeInsets.only(bottom: 20),
                       height: 40,
                       width: double.infinity,
-                      child: Ebotton(text: "Sign in"),
+                      child: Ebotton(
+                        text: "Sign in",
+                        navigation: NavigationBarExample(),
+                      ),
                     ),
                     Container(
                       margin: EdgeInsets.only(bottom: 20),
@@ -75,7 +81,8 @@ class _LoginState extends State<Signin> {
                         navigation: Signup(),
                       ),
                     ),
-                    Tbotton(text: "Forgot password", navigation: Signin()),
+                    Tbotton(
+                        text: "Forgot password", navigation: Forgotpassword()),
                   ],
                 ),
               ),

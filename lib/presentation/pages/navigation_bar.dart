@@ -1,5 +1,6 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:medifind/presentation/pages/homepage.dart';
 import 'package:medifind/static/color.dart';
 
 class NavigationBarExample extends StatefulWidget {
@@ -11,11 +12,19 @@ class _NavigationBarExampleState extends State<NavigationBarExample> {
   int _currentIndex = 2;
 
   final List<Widget> _pages = [
-    Center(child: Text("doctors Page", style: TextStyle(fontSize: 24,color: Colors.white))),
-    Center(child: Text("pharmacy Page", style: TextStyle(fontSize: 24,color: Colors.white))),
-    Center(child: Text("Home Page", style: TextStyle(fontSize: 24,color: Colors.white))),
-    Center(child: Text("Search Page", style: TextStyle(fontSize: 24,color: Colors.white))),
-    Center(child: Text("Menu Page", style: TextStyle(fontSize: 24,color: Colors.white))),
+    Center(
+        child: Text("doctors Page",
+            style: TextStyle(fontSize: 24, color: Colors.white))),
+    Center(
+        child: Text("pharmacy Page",
+            style: TextStyle(fontSize: 24, color: Colors.white))),
+    Homepage(),
+    Center(
+        child: Text("Search Page",
+            style: TextStyle(fontSize: 24, color: Colors.white))),
+    Center(
+        child: Text("Menu Page",
+            style: TextStyle(fontSize: 24, color: Colors.white))),
   ];
 
   @override

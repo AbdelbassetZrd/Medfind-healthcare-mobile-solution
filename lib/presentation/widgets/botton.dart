@@ -1,19 +1,25 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
+import 'package:medifind/presentation/pages/signin.dart';
 
 import 'package:medifind/static/color.dart';
 
 class Ebotton extends StatelessWidget {
   String text;
+  Widget navigation;
   Ebotton({
     super.key,
     required this.text,
+    required this.navigation,
   });
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: () {},
+      onPressed: () {
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (context) => navigation));
+      },
       child: Text(
         text,
         style: TextStyle(

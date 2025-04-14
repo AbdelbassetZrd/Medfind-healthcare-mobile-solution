@@ -149,11 +149,13 @@ class _OnboardingState extends State<Onboarding> {
             ),
             ElevatedButton(
               onPressed: () {
-                if (currentIndex == contents.length - 1) { Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => NavigationBarExample(),
-                    ));}
+                if (currentIndex == contents.length - 1) {
+                  Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => NavigationBarExample(),
+                      ));
+                }
                 _controller!.nextPage(
                     duration: const Duration(milliseconds: 500),
                     curve: Curves.easeInOut);

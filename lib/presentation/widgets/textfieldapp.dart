@@ -5,11 +5,14 @@ class Textfieldapp extends StatelessWidget {
   String hint;
   String label;
   Widget prefix;
-  Textfieldapp(
-      {super.key,
-      required this.hint,
-      required this.label,
-      required this.prefix});
+  TextEditingController controller = TextEditingController();
+  Textfieldapp({
+    super.key,
+    required this.controller,
+    required this.hint,
+    required this.label,
+    required this.prefix,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -51,4 +54,3 @@ class Textfieldapp extends StatelessWidget {
     );
   }
 }
-

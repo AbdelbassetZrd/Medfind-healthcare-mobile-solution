@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:medifind/presentation/pages/forgotpassword.dart';
+import 'package:medifind/presentation/pages/AuthPages/forgotpassword.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/static/color.dart';
 
@@ -22,7 +22,7 @@ class _CheckemailState extends State<Checkemail> {
 
   void _onChanged(String value, int index) {
     if (value.length > 1) {
-      _controllers[index].text = value[value.length - 1]; 
+      _controllers[index].text = value[value.length - 1];
     }
 
     if (value.isNotEmpty && index < 4) {
@@ -131,10 +131,11 @@ class _CheckemailState extends State<Checkemail> {
                 margin: EdgeInsets.symmetric(vertical: 20),
                 height: 40,
                 width: double.infinity,
-                child: Ebotton(
-                  text: "Verify Code",
-                  navigation: Checkemail(),
-                ),
+                child: Ebotton(text: Text(
+        "Verfify code",
+        style: TextStyle(
+            color: AppColor.color1, fontWeight: FontWeight.bold, fontSize: 17),
+      ), navigation: () {}),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -143,7 +144,15 @@ class _CheckemailState extends State<Checkemail> {
                     "Haven’t got the email yet ?",
                     style: TextStyle(color: AppColor.color6),
                   ),
-                  Tbotton(text: "Resend email", navigation: Forgotpassword())
+                  Tbotton(
+                      text: "Resend email",
+                      navigation: () {
+                        Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => Forgotpassword(),
+                            ));
+                      })
                 ],
               )
             ],

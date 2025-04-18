@@ -1,12 +1,11 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
-import 'package:medifind/presentation/pages/signin.dart';
 
 import 'package:medifind/static/color.dart';
 
 class Ebotton extends StatelessWidget {
-  String text;
-  Widget navigation;
+  Widget text;
+  final Function() navigation;
   Ebotton({
     super.key,
     required this.text,
@@ -16,15 +15,8 @@ class Ebotton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: () {
-        Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => navigation));
-      },
-      child: Text(
-        text,
-        style: TextStyle(
-            color: AppColor.color1, fontWeight: FontWeight.bold, fontSize: 17),
-      ),
+      onPressed: navigation,
+      child: text,
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColor.color5,
         shape: RoundedRectangleBorder(
@@ -35,28 +27,17 @@ class Ebotton extends StatelessWidget {
   }
 }
 
-class Obotton extends StatefulWidget {
+class Obotton extends StatelessWidget {
   String text;
-  Widget navigation;
+  final Function() navigation;
   Obotton({super.key, required this.text, required this.navigation});
 
   @override
-  State<Obotton> createState() => _ObottonState();
-}
-
-class _ObottonState extends State<Obotton> {
-  @override
   Widget build(BuildContext context) {
     return OutlinedButton(
-      onPressed: () {
-        Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => widget.navigation,
-            ));
-      },
+      onPressed: navigation,
       child: Text(
-        widget.text,
+        text,
         style: TextStyle(
             color: AppColor.color5, fontWeight: FontWeight.bold, fontSize: 17),
       ),
@@ -71,16 +52,13 @@ class _ObottonState extends State<Obotton> {
 
 class Tbotton extends StatelessWidget {
   String text;
-  Widget navigation;
+  final Function() navigation;
   Tbotton({super.key, required this.text, required this.navigation});
 
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: () {
-        Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => navigation));
-      },
+      onPressed: navigation,
       child: Text(
         text,
         style: TextStyle(
@@ -96,16 +74,18 @@ class Tbotton extends StatelessWidget {
 class Orbotton extends StatelessWidget {
   String iconimage;
   String text;
+  final Function() navigation;
   Orbotton({
     Key? key,
     required this.iconimage,
     required this.text,
+    required this.navigation,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: () {},
+      onPressed: navigation,
       child: Row(
         children: [
           Image(

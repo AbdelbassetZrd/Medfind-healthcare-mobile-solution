@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:medifind/presentation/pages/navigation_bar.dart';
-import 'package:medifind/presentation/pages/signin.dart';
-import '../../static/onboarding_data.dart';
+import 'package:medifind/presentation/pages/Screen/navigation_bar.dart';
+import 'package:medifind/presentation/pages/AuthPages/signin.dart';
+import '../../../static/onboarding_data.dart';
 
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});

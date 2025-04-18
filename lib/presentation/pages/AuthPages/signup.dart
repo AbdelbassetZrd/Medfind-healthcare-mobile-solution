@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:medifind/presentation/pages/signin.dart';
+import 'package:medifind/presentation/pages/Screen/navigation_bar.dart';
+import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/presentation/widgets/textfieldapp.dart';
+import 'package:medifind/services/Authservice.dart';
 import 'package:medifind/static/color.dart';
 
 class Signup extends StatefulWidget {
@@ -12,6 +14,53 @@ class Signup extends StatefulWidget {
 }
 
 class _LoginState extends State<Signup> {
+  TextEditingController emailcontroller = TextEditingController();
+  TextEditingController passwordcontroller = TextEditingController();
+  bool isloading = false;
+
+  @override
+  void dispose() {
+    emailcontroller.dispose();
+    passwordcontroller.dispose();
+    super.dispose();
+  }
+
+  Future<void> SignUp() async {
+    final email = emailcontroller.text.trim();
+    final password = passwordcontroller.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Email and password can't be empty")),
+      );
+      return;
+    }
+    try {
+      final response = await AuthService.signUp(
+        email: email,
+        password: password,
+      );
+      if (response.statusCode == 200) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Sign up successful")),
+        );
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => NavigationBarExample()),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Sign up failed : ${response.body}")));
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => NavigationBarExample()),
+        );
+      }
+    } catch (e) {
+      print("Error: $e");
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,16 +84,19 @@ class _LoginState extends State<Signup> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Textfieldapp(
+                      controller: emailcontroller,
                       hint: "Enter your email adress...",
                       label: "Email Adress",
                       prefix: Icon(Icons.email),
                     ),
                     Textfieldapp(
+                      controller: passwordcontroller,
                       hint: "Enter your password...",
                       label: "Password ",
                       prefix: Icon(Icons.lock),
                     ),
                     Textfieldapp(
+                      controller: passwordcontroller,
                       hint: "Enter your password...",
                       label: "Confirm your password ",
                       prefix: Icon(Icons.lock),
@@ -54,13 +106,26 @@ class _LoginState extends State<Signup> {
                       height: 40,
                       width: double.infinity,
                       child: Ebotton(
-                        text: "Create Your Account",
-                        navigation: Signup(),
-                      ),
+                          text: Text(
+                            "Sign up",
+                            style: TextStyle(
+                                color: AppColor.color1,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 17),
+                          ),
+                          navigation: () {
+                            SignUp();
+                          }),
                     ),
                     Tbotton(
                       text: "I Already Have Account",
-                      navigation: Signin(),
+                      navigation: () {
+                        Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => Signin(),
+                            ));
+                      },
                     ),
                     Row(
                       children: const [
@@ -88,6 +153,7 @@ class _LoginState extends State<Signup> {
                       children: [
                         Expanded(
                           child: Orbotton(
+                              navigation: () {},
                               iconimage: "assets/google.png",
                               text: "Sign up with Google"),
                         ),
@@ -96,6 +162,7 @@ class _LoginState extends State<Signup> {
                         ),
                         Expanded(
                           child: Orbotton(
+                              navigation: () {},
                               iconimage: "assets/Facebook.png",
                               text: "Sign up with Facebook"),
                         ),

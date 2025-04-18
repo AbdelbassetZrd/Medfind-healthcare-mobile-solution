@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:medifind/presentation/pages/signin.dart';
+import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/static/color.dart';
 
 class Homepage extends StatelessWidget {

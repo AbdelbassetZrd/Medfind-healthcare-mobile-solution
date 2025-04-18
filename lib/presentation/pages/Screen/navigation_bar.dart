@@ -1,6 +1,6 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:medifind/presentation/pages/homepage.dart';
+import 'package:medifind/presentation/pages/Screen/homepage.dart';
 import 'package:medifind/static/color.dart';
 
 class NavigationBarExample extends StatefulWidget {
@@ -34,7 +34,7 @@ class _NavigationBarExampleState extends State<NavigationBarExample> {
       body: _pages[_currentIndex],
       bottomNavigationBar: CurvedNavigationBar(
         backgroundColor: AppColor.color1,
-        color: AppColor.color7,
+        color: Colors.white,
         height: 57,
         animationDuration: Duration(milliseconds: 300),
         index: _currentIndex,

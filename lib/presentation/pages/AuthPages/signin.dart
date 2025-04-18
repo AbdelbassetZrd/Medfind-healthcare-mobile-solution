@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:medifind/presentation/pages/navigation_bar.dart';
-import 'package:medifind/presentation/pages/forgotpassword.dart';
-import 'package:medifind/presentation/pages/onboarding.dart';
-import 'package:medifind/presentation/pages/signup.dart';
+import 'package:medifind/presentation/pages/AuthPages/checkemail.dart';
+import 'package:medifind/presentation/pages/AuthPages/signup.dart';
+import 'package:medifind/presentation/pages/Screen/navigation_bar.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/presentation/widgets/textfieldapp.dart';
+import 'package:medifind/services/Authservice.dart';
 import 'package:medifind/static/color.dart';
 
 class Signin extends StatefulWidget {
@@ -15,6 +15,46 @@ class Signin extends StatefulWidget {
 }
 
 class _LoginState extends State<Signin> {
+  TextEditingController emailcontroller = TextEditingController();
+  TextEditingController passwordcontroller = TextEditingController();
+
+  Future<void> SignIn() async {
+    final email = emailcontroller.text.trim();
+    final password = passwordcontroller.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please fill in all fields")),
+      );
+      return;
+    }
+    try {
+      final response = await AuthService.signIn(
+        email: email,
+        password: password,
+      );
+      if (response.statusCode == 200) {
+        // ✅ Auth success
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Login successful")),
+        );
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => NavigationBarExample()),
+        );
+        // You can now navigate to the HomeScreen or Dashboard
+      } else {
+        // ❌ Login failed
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Error: ${response.body}")),
+        );
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Login failed: $e")));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,11 +77,13 @@ class _LoginState extends State<Signin> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Textfieldapp(
+                      controller: emailcontroller,
                       hint: "Enter your email adress...",
                       label: "Email Adress",
                       prefix: Icon(null),
                     ),
                     Textfieldapp(
+                      controller: passwordcontroller,
                       hint: "Enter your password...",
                       label: "Password ",
                       prefix: Icon(null),
@@ -68,9 +110,16 @@ class _LoginState extends State<Signin> {
                       height: 40,
                       width: double.infinity,
                       child: Ebotton(
-                        text: "Sign in",
-                        navigation: NavigationBarExample(),
-                      ),
+                          text: Text(
+                            "Sign In",
+                            style: TextStyle(
+                                color: AppColor.color1,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 17),
+                          ),
+                          navigation: () {
+                            SignIn();
+                          }),
                     ),
                     Container(
                       margin: EdgeInsets.only(bottom: 20),
@@ -78,11 +127,24 @@ class _LoginState extends State<Signin> {
                       width: double.infinity,
                       child: Obotton(
                         text: "Create a new account",
-                        navigation: Signup(),
+                        navigation: () {
+                          Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => Signup(),
+                              ));
+                        },
                       ),
                     ),
                     Tbotton(
-                        text: "Forgot password", navigation: Forgotpassword()),
+                        text: "Forgot password",
+                        navigation: () {
+                          Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => Checkemail(),
+                              ));
+                        }),
                   ],
                 ),
               ),

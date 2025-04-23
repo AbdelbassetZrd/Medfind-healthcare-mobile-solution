@@ -1,12 +1,11 @@
 import 'dart:convert';
 
-List<Medicines> medicinesFromJson(String str) => List<Medicines>.from(json.decode(str).map((x) => Medicines.fromJson(x)));
 
 String medicinesToJson(List<Medicines> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class Medicines {
   final int version;
-  final String id;
+  final int id;
   final String genericName;
   final String brandName;
   final String measurementUnit;

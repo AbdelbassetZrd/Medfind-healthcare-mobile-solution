@@ -1,72 +1,49 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:medifind/models/user.dart';
 
 class AuthService {
-  static Future<http.Response> signUp({
-    required String email,
-    required String password,
-  }) async {
-    const String url = ''; // Replace with your backend route
-
+  final String baseUrl = 'http://172.20.10.4:3000/api/users/signup';
+  // Replace with your backend IP
+  Future<bool> signUp(User user) async {
     try {
+      print(jsonEncode(user.toJson()));
       final response = await http.post(
-        Uri.parse(url),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
-          'email': email,
-          'password': password,
-        }),
+        Uri.parse('$baseUrl'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode(user.toJson()),
       );
 
-      return response;
+      print('Status: ${response.statusCode}');
+      print('Body: ${response.body}');
+
+      return response.statusCode == 201;
     } catch (e) {
-      throw Exception('Sign up failed: $e');
+      print('Error: $e');
+      return false;
     }
-  }
-
-  static Future<http.Response> signIn({
-    required String email,
-    required String password,
-  }) async {
-    const String url = ''; // Replace with your backend route
-    try {
-      final response = await http.post(
-        Uri.parse(url),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
-          'email': email,
-          'password': password,
-        }),
-      );
-
-      return response;
-    } catch (e) {
-      throw Exception('Sign in failed: $e');
-    }
-  }
-
-  static Future<http.Response> forgotPassword({
-  required String forgot,
-}) async {
-  const String url = ''; // Replace with your backend route
-
-  try {
-    final response = await http.post(
-      Uri.parse(url),
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: jsonEncode({'forgot': forgot}),
-    );
-
-    return response;
-  } catch (e) {
-    throw Exception('Password reset failed: $e');
   }
 }
 
+class AuthService2 {
+  final String baseUrl =
+      'http://172.20.10.4:3000/api/users/login'; // <- Update this
+
+  Future<String?> signIn(User2 user) async {
+    final url = Uri.parse('$baseUrl');
+
+    final response = await http.post(
+      url,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode(user.toJson()),
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      return data['token']; // or user data if needed
+    } else {
+      print('Login failed: ${response.body}');
+      return null;
+    }
+  }
 }

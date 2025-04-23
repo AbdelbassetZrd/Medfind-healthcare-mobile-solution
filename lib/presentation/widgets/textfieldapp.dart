@@ -5,9 +5,11 @@ class Textfieldapp extends StatelessWidget {
   String hint;
   String label;
   Widget prefix;
-  TextEditingController controller = TextEditingController();
+  double width;
+  final TextEditingController controller;
   Textfieldapp({
     super.key,
+    required this.width,
     required this.controller,
     required this.hint,
     required this.label,
@@ -16,8 +18,12 @@ class Textfieldapp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
     return Container(
-      margin: EdgeInsets.only(bottom: 20),
+      margin: EdgeInsets.only(
+        bottom: 20,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -32,19 +38,31 @@ class Textfieldapp extends StatelessWidget {
             height: 3,
           ),
           Container(
-            height: 40,
-            width: double.infinity,
+            margin: EdgeInsets.all(5),
+            height: screenHeight * 0.06,
+            width: width,
             child: TextField(
+              style: TextStyle(color: Colors.white),
+              controller: controller,
               decoration: InputDecoration(
-                filled: true,
-                fillColor: AppColor.color5.withOpacity(0.3),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: AppColor.color6, width: 0),
+                  borderRadius: BorderRadius.circular(0),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: AppColor.color6, width: 0),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                filled: false,
+                fillColor: AppColor.color5.withOpacity(0.2),
                 hintText: hint,
                 prefixIcon: prefix,
-                prefixIconColor: Colors.white.withOpacity(0.4),
+                prefixIconColor: AppColor.color5.withOpacity(0.4),
                 hintStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.4), fontSize: 15),
+                    color: AppColor.color6.withOpacity(0.4), fontSize: 15),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(color: AppColor.color6, width: 1),
+                  borderRadius: BorderRadius.circular(0),
                 ),
               ),
             ),

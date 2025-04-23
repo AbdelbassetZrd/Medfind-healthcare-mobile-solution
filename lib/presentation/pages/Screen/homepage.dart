@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/static/color.dart';
 
 class Homepage extends StatefulWidget {
@@ -11,6 +12,48 @@ class Homepage extends StatefulWidget {
 class _HomepageState extends State<Homepage> {
   late PageController _pageController;
   int _currentPage = 0;
+
+  void showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text("Confirm Logout"),
+          content: Text("Are you sure you want to log out?"),
+          actions: [
+            TextButton(
+              child: Text("Cancel",
+                  style: TextStyle(
+                    color: AppColor.color1,
+                  )),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog
+              },
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColor.color6,
+              ),
+              child: Text(
+                "Logout",
+                style: TextStyle(
+                  color: AppColor.color1,
+                ),
+              ),
+              onPressed: () {
+                Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Signin(),
+                    )); // Just close for now
+                // Add your logout logic here later
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   void initState() {
@@ -46,10 +89,14 @@ class _HomepageState extends State<Homepage> {
                 children: [
                   // Icons
                   Positioned(
-                    left: screenWidth * 0.05,
-                    top: screenWidth * 0.05,
-                    child: Icon(Icons.local_hospital,
-                        color: Colors.white, size: 32),
+                    left: screenWidth * 0.04,
+                    top: screenWidth * 0.04,
+                    child: IconButton(
+                      onPressed: () {
+                        showLogoutDialog(context);
+                      },
+                      icon: Icon(Icons.logout, color: Colors.white, size: 30),
+                    ),
                   ),
                   Positioned(
                     right: screenWidth * 0.14,

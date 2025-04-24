@@ -45,10 +45,10 @@ class _NavigationBarExampleState extends State<NavigationBarExample> {
         },
         items: [
           Icon(Icons.local_pharmacy, size: 30),
-          Icon(Icons.local_hospital, size: 30),
+          Icon(Icons.map, size: 30),
           Icon(Icons.home, size: 30),
           Icon(Icons.ballot_outlined, size: 30),
-          Icon(Icons.menu, size: 30),
+          Icon(Icons.person, size: 30),
         ],
       ),
     );

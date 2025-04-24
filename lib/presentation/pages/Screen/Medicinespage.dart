@@ -75,7 +75,7 @@ class _MedicinespageState extends State<Medicinespage> {
                      height: screenHeight*0.785,
                      color: Colors.transparent,
                      child: ListView.builder(
-                       itemCount: medicines.length,
+                       itemCount: medicines.length ~/ 2,
                        itemBuilder: (context, index) {
                          return Row(
                            children: [
@@ -85,7 +85,7 @@ class _MedicinespageState extends State<Medicinespage> {
                                      MaterialPageRoute(
                                      builder: (context) => Famillepage()
                                      ));},
-                                 child: Text(provider.medicines[index].genericName, style: TextStyle(color: AppColor.color1,fontSize: 15)),
+                                 child: Text(provider.medicines[index * 2].brandName, style: TextStyle(color: AppColor.color1,fontSize: 17)),
                                  style: ElevatedButton.styleFrom(
                                  fixedSize: Size(175, 30), // width: 140, height: 40
                                  backgroundColor: Colors.white,
@@ -101,7 +101,7 @@ class _MedicinespageState extends State<Medicinespage> {
                                    MaterialPageRoute(
                                        builder: (context) => Famillepage()
                                    ));},
-                                 child: Text(provider.medicines[index+1].genericName, style: TextStyle(color: AppColor.color1,fontSize: 20)),
+                                 child: Text(provider.medicines[index * 2 +1].brandName, style: TextStyle(color: AppColor.color1,fontSize: 17)),
                                style: ElevatedButton.styleFrom(
                                  fixedSize: Size(175, 30), // width: 140, height: 40
                                  backgroundColor: Colors.white,

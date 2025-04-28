@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:medifind/models/Medicines.dart';
+import 'package:medifind/presentation/pages/Screen/meddetailles.dart';
 import 'package:medifind/static/color.dart';
 import 'package:medifind/presentation/pages/Screen/famillepage.dart';
 import 'package:medifind/providers/medicines_provider.dart';
@@ -14,6 +16,13 @@ class Medicinespage extends StatefulWidget {
 }
 
 class _MedicinespageState extends State<Medicinespage> {
+  late TextEditingController Medcontroller;
+
+  @override
+  void initState() {
+    super.initState();
+    Medcontroller = TextEditingController();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +32,11 @@ class _MedicinespageState extends State<Medicinespage> {
     provider.getDatafromAPI();
     List<Medicines> medicines = provider.medicines;
     String eror = provider.error;
+    (context).read<MedicinesProvider>().serchbybrandname(sbname: Medcontroller.text);
     return Scaffold(
         backgroundColor: AppColor.color1,
         body:
-        provider.isLoading?Center(child: Text("loading....",style: TextStyle(color: Colors.pink),)):provider.error.isNotEmpty?Center(child: Text(eror,style: TextStyle(color: Colors.pink),)):SafeArea(
+        SafeArea(
          child: Container(
            height: screenHeight ,
            decoration: BoxDecoration(
@@ -55,6 +65,7 @@ class _MedicinespageState extends State<Medicinespage> {
                                height: 40,
                                width: 360,
                                child: TextField(
+                                 controller:Medcontroller ,
                                  decoration: InputDecoration(
                                    hintText: '  Search for medicaments',
                                    prefixIcon: Icon(Icons.search),
@@ -64,13 +75,18 @@ class _MedicinespageState extends State<Medicinespage> {
                              ),
                            ),
                          ),
+                         Center(
+                           child: Positioned(
+                               top: 65,
+                               child: provider.isLoading?Lottie.asset("assets/handanim.json"):Text("")),
+                         )
 
                        ])),//stack of the cyan blue with search bar
                Positioned(
                  top: screenWidth * 0.20,
                  left: screenWidth * 0.04,
                  right: screenWidth * 0.03,
-                 child: ClipRRect(
+                 child: provider.isLoading?Center(child: Text("",style: TextStyle(color: Colors.pink),)):provider.error.isNotEmpty?Text(""):ClipRRect(
                    child: Container(
                      height: screenHeight*0.785,
                      color: Colors.transparent,
@@ -83,7 +99,12 @@ class _MedicinespageState extends State<Medicinespage> {
                                  onPressed: (){ Navigator.push(
                                      context,
                                      MaterialPageRoute(
-                                     builder: (context) => Famillepage()
+                                     builder: (context) => Meddetailles(
+                                       BrandName: provider.medicines[index * 2 ].brandName,
+                                       FamilyName: provider.medicines[index * 2 ].genericName,
+                                       Form: provider.medicines[index * 2 ].form,
+                                       description: provider.medicines[index * 2 ].description,
+                                     )
                                      ));},
                                  child: Text(provider.medicines[index * 2].brandName, style: TextStyle(color: AppColor.color1,fontSize: 17)),
                                  style: ElevatedButton.styleFrom(
@@ -99,7 +120,12 @@ class _MedicinespageState extends State<Medicinespage> {
                                onPressed: (){ Navigator.push(
                                    context,
                                    MaterialPageRoute(
-                                       builder: (context) => Famillepage()
+                                       builder: (context) => Meddetailles(
+                                         BrandName: provider.medicines[index * 2 +1].brandName,
+                                         FamilyName: provider.medicines[index * 2 +1].genericName,
+                                         Form: provider.medicines[index * 2 +1].form,
+                                         description: provider.medicines[index * 2 +1].description,
+                                       )
                                    ));},
                                  child: Text(provider.medicines[index * 2 +1].brandName, style: TextStyle(color: AppColor.color1,fontSize: 17)),
                                style: ElevatedButton.styleFrom(

@@ -30,7 +30,8 @@ class _OnboardingState extends State<Onboarding> {
 
   @override
   Widget build(BuildContext context) {
-
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
         backgroundColor: Color(0xFF19214E),
         body: Padding(
@@ -39,14 +40,20 @@ class _OnboardingState extends State<Onboarding> {
             Column(
               children: [
                 SizedBox(
-                  height: 35,
+                  height: screenWidth*0.1,
                 ),
-                Text("MediFind",
-                    style: TextStyle(
-                        fontFamily: "Gilroy-Bold",
-                        fontSize: 30,
-                        color: Color(0xFFE2CADB))),
-                Lottie.asset("assets/logo.json"),
+                Container(
+                  height: screenWidth*0.1,
+                  child: Text("MediFind",
+                      style: TextStyle(
+                          fontFamily: "Gilroy-Bold",
+                          fontSize: 30,
+                          color: Color(0xFFE2CADB))),
+                ),
+                Container(
+                    height: screenHeight*0.28,
+                    width: screenWidth,
+                    child: Lottie.asset("assets/logo.json")),
               ],
             ),
             Expanded(
@@ -56,8 +63,8 @@ class _OnboardingState extends State<Onboarding> {
                     Align(
                         alignment: Alignment.bottomCenter,
                         child: Container(
-                          height: 400, // Adjust height as needed
-                          width: 350,
+                          height: screenHeight*0.51, // Adjust height as needed
+                          width: screenWidth*0.885,
                           decoration: BoxDecoration(
                             color: Color(0xFFE2CADB),
                             borderRadius: BorderRadius.circular(20),
@@ -145,65 +152,75 @@ class _OnboardingState extends State<Onboarding> {
                   ],
                 )),
             SizedBox(
-              height: 10,
-            ),
-            ElevatedButton(
-              onPressed: () {
-                if (currentIndex == contents.length - 1) {
-                  Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => NavigationBarExample(),
-                      ));
-                }
-                _controller!.nextPage(
-                    duration: const Duration(milliseconds: 500),
-                    curve: Curves.easeInOut);
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xffE2CADB),
-              ),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 17),
-                child: Text(
-                    currentIndex == contents.length - 1
-                        ? "Get Started"
-                        : "Next",
-                    style: TextStyle(
-                        color: Color(0xff19214E),
-                        fontFamily: "Gilroy-Bold",
-                        fontSize: 16)),
-              ),
-            ),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text(
-                currentIndex == contents.length - 1
-                    ? "Already have an account ? "
-                    : "",
-                style: TextStyle(color: Colors.white),
-              ),
-              if (currentIndex == contents.length - 1)
-                ElevatedButton(
-                    onPressed: () {
-                      Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => Signin(),
-                          ));
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xff19214E),
-                    ),
-                    child: Text(
-                      currentIndex == contents.length - 1 ? "login" : "",
-                      style: TextStyle(color: Colors.blueAccent),
-                    ))
-            ]),
-            SizedBox(
-              height: 25,
+              height: screenWidth*0.02,
             ),
             Container(
+              height: screenWidth*0.14,
+              child: ElevatedButton(
+                onPressed: () {
+                  if (currentIndex == contents.length - 1) {
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => NavigationBarExample(),
+                        ));
+                  }
+                  _controller!.nextPage(
+                      duration: const Duration(milliseconds: 500),
+                      curve: Curves.easeInOut);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Color(0xffE2CADB),
+                ),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 40, vertical: 17),
+                  child: Text(
+                      currentIndex == contents.length - 1
+                          ? "Get Started"
+                          : "Next",
+                      style: TextStyle(
+                          color: Color(0xff19214E),
+                          fontFamily: "Gilroy-Bold",
+                          fontSize: 16)),
+                ),
+              ),
+            ),//button
+            SizedBox(
+              height: screenWidth*0.03,
+            ),
+            Container(
+              height: currentIndex== contents.length -1 ? screenWidth*0.09:0,
+              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Text(
+                  currentIndex == contents.length - 1
+                      ? "Already have an account ? "
+                      : "",
+                  style: TextStyle(color: Colors.white),
+                ),
+                if (currentIndex == contents.length - 1)
+                  ElevatedButton(
+                      onPressed: () {
+                        Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => Signin(),
+                            ));
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xff19214E),
+                      ),
+                      child: Text(
+                        currentIndex == contents.length - 1 ? "login" : "",
+                        style: TextStyle(color: Colors.blueAccent),
+                      ))
+              ]),
+            ),
+            SizedBox(
+              height: screenWidth*0.05,
+            ),
+            Container(
+              height: screenWidth*0.03,
               child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(

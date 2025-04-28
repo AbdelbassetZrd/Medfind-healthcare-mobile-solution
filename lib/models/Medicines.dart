@@ -24,7 +24,7 @@ class Medicines {
 
   factory Medicines.fromJson(Map<String, dynamic> json) => Medicines(
     version: json["_version"],
-    id: json["id"],
+    id: json["id"]??0,
     genericName: json["genericName"],
     brandName: json["brandName"],
     measurementUnit: json["measurementUnit"],

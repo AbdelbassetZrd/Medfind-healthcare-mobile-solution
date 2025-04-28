@@ -1,81 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medifind/static/color.dart';
-/*class Ordonancespage extends StatefulWidget {
-  const Ordonancespage({super.key});
-
-  @override
-  State<Ordonancespage> createState() => _OrdonancespageState();
-}
-
-class _OrdonancespageState extends State<Ordonancespage> {
-
-  @override
-  Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
-    return Scaffold(
-        backgroundColor: AppColor.color1,
-        body: Container(
-              height: screenHeight ,
-              decoration: BoxDecoration(
-                color: AppColor.color1,
-              ),
-              child: Stack(
-                  children:[
-                    Container(
-                        height: screenHeight * 0.3,
-                        decoration: BoxDecoration(
-                          color: AppColor.color6,
-                          borderRadius:BorderRadius.vertical(bottom: Radius.circular(40)),
-                        ),
-                        child: Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                            ])),//stack of the cyan blue with search bar
-                    Positioned(
-                      top: screenWidth * 0.20,
-                      left: screenWidth * 0.04,
-                      right: screenWidth * 0.03,
-                      child: ClipRRect(
-                        child: Container(
-                          height: screenHeight*0.785,
-                          color: Colors.transparent,
-                          child: ListView.builder(
-                            itemCount: 10,
-                            itemBuilder: (context, index) {
-                              return Column(
-                                children: [
-                                  Text("ordonance $index")
-                                ],
-                              );
-                            },
-                          ),
-
-                        ),
-                      ),
-                    ),
-                  ]
-              ),
-            ));
-  }
-}*/
-
-
-class Prescription {
-  final String date;
-  final String doctorName;
-  final String email;
-  final String phone;
-  final List<String> medications;
-
-  Prescription({
-    required this.date,
-    required this.doctorName,
-    required this.email,
-    required this.phone,
-    required this.medications,
-  });
-}
+import 'package:medifind/models/prescriptions.dart';
 
 class Ordonancespage extends StatefulWidget {
   const Ordonancespage({super.key});
@@ -91,70 +16,7 @@ class _OrdonancespageState extends State<Ordonancespage> {
       doctorName: 'Bill Arthur',
       email: 'a.bill@gmail.com',
       phone: '+33 123 456 789',
-      medications: ['Paracetamol 500mg', 'Ibuprofen 200mg', 'Amoxicillin 250mg'],
-    ),
-    Prescription(
-      date: '00/00/0000',
-      doctorName: 'Bill Arthur',
-      email: 'a.bill@gmail.com',
-      phone: '+33 123 456 789',
-      medications: ['Medication A', 'Medication B', 'Medication C'],
-    ),
-    Prescription(
-      date: '30/10/2005',
-      doctorName: 'Bill Arthur',
-      email: 'a.bill@gmail.com',
-      phone: '+33 123 456 789',
-      medications: ['Paracetamol 500mg', 'Ibuprofen 200mg', 'Amoxicillin 250mg'],
-    ),
-    Prescription(
-      date: '00/00/0000',
-      doctorName: 'Bill Arthur',
-      email: 'a.bill@gmail.com',
-      phone: '+33 123 456 789',
-      medications: ['Medication A', 'Medication B', 'Medication C'],
-    ),
-    Prescription(
-      date: '30/10/2005',
-      doctorName: 'Bill Arthur',
-      email: 'a.bill@gmail.com',
-      phone: '+33 123 456 789',
-      medications: ['Paracetamol 500mg', 'Ibuprofen 200mg', 'Amoxicillin 250mg'],
-    ),
-    Prescription(
-      date: '00/00/0000',
-      doctorName: 'Bill Arthur',
-      email: 'a.bill@gmail.com',
-      phone: '+33 123 456 789',
-      medications: ['Medication A', 'Medication B', 'Medication C'],
-    ),
-    Prescription(
-      date: '30/10/2005',
-      doctorName: 'Bill Arthur',
-      email: 'a.bill@gmail.com',
-      phone: '+33 123 456 789',
-      medications: ['Paracetamol 500mg', 'Ibuprofen 200mg', 'Amoxicillin 250mg'],
-    ),
-    Prescription(
-      date: '00/00/0000',
-      doctorName: 'Bill Arthur',
-      email: 'a.bill@gmail.com',
-      phone: '+33 123 456 789',
-      medications: ['Medication A', 'Medication B', 'Medication C'],
-    ),
-    Prescription(
-      date: '30/10/2005',
-      doctorName: 'Bill Arthur',
-      email: 'a.bill@gmail.com',
-      phone: '+33 123 456 789',
-      medications: ['Paracetamol 500mg', 'Ibuprofen 200mg', 'Amoxicillin 250mg'],
-    ),
-    Prescription(
-      date: '00/00/0000',
-      doctorName: 'Bill Arthur',
-      email: 'a.bill@gmail.com',
-      phone: '+33 123 456 789',
-      medications: ['Medication A', 'Medication B', 'Medication C'],
+      medications: ['Paracetamol 500mg', 'Ibuprofen 200mg', 'Amoxicillin 250mg', 'alkohol dozéé 2000Litres'],
     ),
   ];
 
@@ -273,10 +135,9 @@ class _OrdonancespageState extends State<Ordonancespage> {
                                               ),
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: p.medications
-                                                    .map((med) => Text(
+                                                children: p.medications.map((med) => Text(
                                                   med,
-                                                  style: TextStyle(fontSize: screenWidth * 0.035),
+                                                  style: TextStyle(fontSize: screenWidth * 0.05),
                                                 ))
                                                     .toList(),
                                               ),

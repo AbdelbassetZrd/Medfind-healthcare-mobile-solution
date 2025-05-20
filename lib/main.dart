@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:medifind/presentation/pages/AuthPages/onboarding.dart';
 import 'package:medifind/presentation/widgets/splash.dart';
 import 'package:medifind/providers/medicines_provider.dart';
+import 'package:medifind/providers/pharmacies_provider.dart';
 import 'package:medifind/providers/prescription_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -21,7 +22,8 @@ class MedifindApp extends StatelessWidget {
           ChangeNotifierProvider(create: (context) => familleProvider()),
           ChangeNotifierProvider(
             create: (context) => PrescriptionProvider(),
-          )
+          ),
+          ChangeNotifierProvider(create: (context)=> pharmaciesprovider())
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

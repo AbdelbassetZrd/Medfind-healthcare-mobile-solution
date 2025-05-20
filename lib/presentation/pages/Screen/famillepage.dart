@@ -14,12 +14,11 @@ class Famillepage extends StatefulWidget {
 }
 
 class _FamillepageState extends State<Famillepage> {
-  late TextEditingController Medcontroller;
+  TextEditingController Medcontroller = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    Medcontroller = TextEditingController();
   }
 
   @override

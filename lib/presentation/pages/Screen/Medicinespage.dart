@@ -16,12 +16,11 @@ class Medicinespage extends StatefulWidget {
 }
 
 class _MedicinespageState extends State<Medicinespage> {
-  late TextEditingController Medcontroller;
+  TextEditingController Medcontroller = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    Medcontroller = TextEditingController();
   }
 
   @override
@@ -86,7 +85,7 @@ class _MedicinespageState extends State<Medicinespage> {
                  top: screenWidth * 0.20,
                  left: screenWidth * 0.04,
                  right: screenWidth * 0.03,
-                 child: provider.isLoading?Center(child: Text("",style: TextStyle(color: Colors.pink),)):provider.error.isNotEmpty?Text(""):ClipRRect(
+                 child: provider.isLoading?Center(child: Text("",style: TextStyle(color: Colors.pink),)):eror.isNotEmpty?Text(""):ClipRRect(
                    child: Container(
                      height: screenHeight*0.785,
                      color: Colors.transparent,

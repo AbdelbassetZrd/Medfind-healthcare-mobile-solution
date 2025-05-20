@@ -5,6 +5,7 @@ import 'package:medifind/presentation/pages/Screen/Medicinespage.dart';
 import 'package:medifind/presentation/pages/Screen/homepage.dart';
 import 'package:medifind/static/color.dart';
 import 'package:medifind/presentation/pages/Screen/Ordonancespage.dart';
+import 'package:medifind/presentation/pages/Screen/map.dart';
 
 class NavigationBarExample extends StatefulWidget {
   @override
@@ -16,9 +17,7 @@ class _NavigationBarExampleState extends State<NavigationBarExample> {
 
   final List<Widget> _pages = [
     Ordonancespage(),
-    Center(
-        child: Text("map Page",
-            style: TextStyle(fontSize: 24, color: Colors.white))),
+    map(),
     Homepage(),
     Medicinespage(),
     EditProfilePage(),

@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:medifind/models/Pharmacies.dart';
+import 'package:medifind/providers/pharmacies_provider.dart';
+import 'package:provider/provider.dart';
+
+class map extends StatefulWidget {
+  const map({super.key});
+
+  @override
+  State<map> createState() => _mapState();
+}
+
+class _mapState extends State<map> {
+  Future<Position> _determinePosition() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      throw Exception('Location services are disabled.');
+    }
+
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        throw Exception('Location permissions are denied');
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      throw Exception('Location permissions are permanently denied.');
+    }
+
+    return await Geolocator.getCurrentPosition();
+  }
+
+  TextEditingController Medcontroller = TextEditingController();
+  late Future<Position> _positionFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _positionFuture = _determinePosition();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final provider = Provider.of<pharmaciesprovider>(context);
+    context.read<pharmaciesprovider>().serchbybrandname(sbname: Medcontroller.text);
+    provider.getDatafromAPI();
+    List<Pharmacies> pharmaciess = provider.pharmacie;
+    String eror = provider.error;
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        child: FutureBuilder<Position>(
+          future: _positionFuture,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            } else if (snapshot.hasError) {
+              return Center(child: Text('Error: ${snapshot.error}'));
+            } else if (!snapshot.hasData) {
+              return const Center(child: Text('Could not get location'));
+            }
+
+            final position = snapshot.data!;
+            return Stack(
+              children: [
+                // Map Container
+                Positioned(
+                  top: screenHeight * 0.1,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: provider.isLoading
+                      ? const Center(child: CircularProgressIndicator())
+                      : eror.isNotEmpty
+                      ? FlutterMap(
+                    options: MapOptions(
+                      initialCenter: LatLng(position.latitude, position.longitude),
+                      initialZoom: 13,
+                    ),
+                    children: [
+                      TileLayer(
+                        urlTemplate: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                        subdomains: ['a', 'b', 'c'],
+                      ),
+                      MarkerLayer(
+                        markers: [
+                          Marker(
+                            point: LatLng(position.latitude, position.longitude),
+                            child: const Icon(
+                              Icons.location_pin,
+                              color: Colors.blue,
+                              size: 40,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  )
+                      : FlutterMap(
+                    options: MapOptions(
+                      initialCenter: LatLng(position.latitude, position.longitude),
+                      initialZoom: 13,
+                    ),
+                    children: [
+                      TileLayer(
+                        urlTemplate: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                        subdomains: ['a', 'b', 'c'],
+                      ),
+                      MarkerLayer(
+                        markers: [
+                          Marker(
+                            point: LatLng(position.latitude, position.longitude),
+                            child: const Icon(
+                              Icons.location_pin,
+                              color: Colors.blue,
+                              size: 40,
+                            ),
+                          ),
+                          ...pharmaciess.map((pharmacy) => Marker(
+                            point: LatLng(pharmacy.coordinates.lat, pharmacy.coordinates.lng),
+                            child: const Icon(
+                              Icons.location_pin,
+                              color: Colors.redAccent,
+                              size: 40,
+                            ),
+                          )),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Search Bar
+                Positioned(
+                  top: 30,
+                  left: screenWidth * 0.05,
+                  right: screenWidth * 0.05,
+                  child: Material(
+                    elevation: 10,
+                    borderRadius: BorderRadius.circular(30),
+                    child: Container(
+                      height: 40,
+                      width: 360,
+                      child: TextField(
+                        controller: Medcontroller,
+                        decoration: InputDecoration(
+                          hintText: 'Search for medicaments',
+                          prefixIcon: Icon(Icons.search),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(vertical: 10),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

@@ -1,9 +1,11 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:medifind/presentation/pages/Screen/Edirprofile.dart';
 import 'package:medifind/presentation/pages/Screen/Medicinespage.dart';
 import 'package:medifind/presentation/pages/Screen/homepage.dart';
 import 'package:medifind/static/color.dart';
 import 'package:medifind/presentation/pages/Screen/Ordonancespage.dart';
+
 class NavigationBarExample extends StatefulWidget {
   @override
   _NavigationBarExampleState createState() => _NavigationBarExampleState();
@@ -12,7 +14,6 @@ class NavigationBarExample extends StatefulWidget {
 class _NavigationBarExampleState extends State<NavigationBarExample> {
   int _currentIndex = 2;
 
-
   final List<Widget> _pages = [
     Ordonancespage(),
     Center(
@@ -20,9 +21,7 @@ class _NavigationBarExampleState extends State<NavigationBarExample> {
             style: TextStyle(fontSize: 24, color: Colors.white))),
     Homepage(),
     Medicinespage(),
-    Center(
-        child: Text("Menu Page",
-            style: TextStyle(fontSize: 24, color: Colors.white))),
+    EditProfilePage(),
   ];
 
   @override

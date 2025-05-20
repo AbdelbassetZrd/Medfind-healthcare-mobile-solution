@@ -21,7 +21,8 @@ class _LoginState extends State<Signin> {
   final AuthService2 _authService = AuthService2();
   bool rememberMe = false;
   bool _isLoading = false;
-
+  String? emailError;
+  String? passwordError;
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -50,6 +51,7 @@ class _LoginState extends State<Signin> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Textfieldapp(
+                        errorText: emailError,
                         width: double.infinity,
                         controller: emailcontroller,
                         hint: "Enter your email adress...",
@@ -57,6 +59,8 @@ class _LoginState extends State<Signin> {
                         prefix: Icon(Icons.email),
                       ),
                       Textfieldapp(
+                        errorText: passwordError,
+                        isPassword: true,
                         width: double.infinity,
                         controller: passwordcontroller,
                         hint: "Enter your password...",
@@ -90,19 +94,21 @@ class _LoginState extends State<Signin> {
                         child: _isLoading
                             ? Center(
                                 child: CircularProgressIndicator(
-                                color: Colors.white,
-                              ))
+                                    color: Colors.white))
                             : Ebotton(
                                 text: Text(
                                   "Sign In",
                                   style: TextStyle(
-                                      color: AppColor.color1,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 17),
+                                    color: AppColor.color1,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 17,
+                                  ),
                                 ),
                                 navigation: () async {
                                   setState(() {
                                     _isLoading = true;
+                                    emailError = null;
+                                    passwordError = null;
                                   });
 
                                   User2 user = User2(
@@ -110,8 +116,13 @@ class _LoginState extends State<Signin> {
                                     password: passwordcontroller.text,
                                   );
 
-                                  String? token =
-                                      await _authService.signIn(user);
+                                  // Attempt to sign in and get the token
+                                  String? token = await _authService.signIn(
+                                    User2(
+                                      email: emailcontroller.text,
+                                      password: passwordcontroller.text,
+                                    ),
+                                  );
 
                                   setState(() {
                                     _isLoading = false;
@@ -119,15 +130,23 @@ class _LoginState extends State<Signin> {
 
                                   if (token != null) {
                                     print("Login successful! Token: $token");
-                                    Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                NavigationBarExample()));
-                                    // Navigate or store token
+
+                                    Navigator.pushAndRemoveUntil(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            NavigationBarExample(),
+                                      ),
+                                      (Route<dynamic> route) => false,
+                                    );
                                   } else {
                                     print("Login failed");
-                                    // Show error dialog/snackbar
+                                    setState(() {
+                                      emailError =
+                                          'Incorrect email or password';
+                                      passwordError =
+                                          'Incorrect email or password';
+                                    });
                                   }
                                 },
                               ),
@@ -148,6 +167,7 @@ class _LoginState extends State<Signin> {
                         ),
                       ),
                       Tbotton(
+                          color: AppColor.color5,
                           text: "Forgot password",
                           navigation: () {
                             Navigator.pushReplacement(

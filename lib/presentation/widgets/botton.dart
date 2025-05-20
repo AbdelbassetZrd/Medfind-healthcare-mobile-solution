@@ -52,8 +52,13 @@ class Obotton extends StatelessWidget {
 
 class Tbotton extends StatelessWidget {
   String text;
+  Color color;
   final Function() navigation;
-  Tbotton({super.key, required this.text, required this.navigation});
+  Tbotton(
+      {super.key,
+      required this.text,
+      required this.navigation,
+      required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +67,7 @@ class Tbotton extends StatelessWidget {
       child: Text(
         text,
         style: TextStyle(
-          color: AppColor.color5,
+          color: color,
           fontWeight: FontWeight.normal,
           fontSize: 15,
         ),

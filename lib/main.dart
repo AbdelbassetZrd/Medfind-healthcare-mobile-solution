@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medifind/presentation/pages/AuthPages/onboarding.dart';
+import 'package:medifind/presentation/widgets/splash.dart';
 import 'package:medifind/providers/medicines_provider.dart';
 import 'package:medifind/providers/prescription_provider.dart';
 import 'package:provider/provider.dart';
@@ -15,16 +16,20 @@ class MedifindApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers:[
-        ChangeNotifierProvider(create: (context)=> MedicinesProvider()),
-        ChangeNotifierProvider(create: (context)=> familleProvider()),
-        ChangeNotifierProvider(create: (context)=>PrescriptionProvider(),)
+        providers: [
+          ChangeNotifierProvider(create: (context) => MedicinesProvider()),
+          ChangeNotifierProvider(create: (context) => familleProvider()),
+          ChangeNotifierProvider(
+            create: (context) => PrescriptionProvider(),
+          )
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          home: Onboarding(),
-        ),
-      
-    );
+          initialRoute: '/',
+          routes: {
+            '/': (context) => SplashScreen(),
+            '/home': (context) => Onboarding(), // your main screen
+          },
+        ));
   }
 }

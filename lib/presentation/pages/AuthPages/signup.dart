@@ -36,24 +36,36 @@ class _LoginState extends State<Signup> {
         passwordConfirm: confirmPasswordController.text.trim(),
       );
 
-      AuthService authService = AuthService();
+      final authService = AuthService();
       final success = await authService.signUp(user);
+
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text(success ? 'Signup successful' : 'Signup failed')),
+          content: Text(success ? 'Signup successful' : 'Signup failed'),
+        ),
       );
+
+      if (success) {
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => Signin(),
+            ));
+      }
     } catch (e) {
-      // Handle any unexpected errors
-      print("Signup error: $e");
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Something went wrong!')),
+        const SnackBar(content: Text('Something went wrong!')),
       );
     } finally {
-      // This always runs whether try succeeds or fails
-      setState(() {
-        isloading = false;
-      });
+      if (mounted) {
+        setState(() {
+          isloading = false;
+        });
+      }
     }
   }
 
@@ -111,6 +123,7 @@ class _LoginState extends State<Signup> {
                         prefix: Icon(Icons.email),
                       ),
                       Textfieldapp(
+                        isPassword: true,
                         width: double.infinity,
                         controller: passwordController,
                         hint: "Enter your password...",
@@ -118,6 +131,7 @@ class _LoginState extends State<Signup> {
                         prefix: Icon(Icons.lock),
                       ),
                       Textfieldapp(
+                        isPassword: true,
                         width: double.infinity,
                         controller: confirmPasswordController,
                         hint: "Enter your password...",
@@ -131,7 +145,8 @@ class _LoginState extends State<Signup> {
                         child: isloading
                             ? Center(
                                 child: CircularProgressIndicator(
-                                    color: Colors.white,))
+                                color: Colors.white,
+                              ))
                             : Ebotton(
                                 text: Text(
                                   "Sign up",
@@ -145,6 +160,7 @@ class _LoginState extends State<Signup> {
                               ),
                       ),
                       Tbotton(
+                        color: AppColor.color5,
                         text: "I Already Have Account",
                         navigation: () {
                           Navigator.pushReplacement(

@@ -58,104 +58,111 @@ class _CheckemailState extends State<Checkemail> {
           leading: null,
         ),
         backgroundColor: AppColor.color1,
-        body: Container(
-          height: double.maxFinite,
-          width: double.maxFinite,
-          margin: EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Container(
-                margin: EdgeInsets.symmetric(vertical: 40),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      child: Text(
-                        "Check your email ",
-                        style: TextStyle(
+        body: SingleChildScrollView(
+          child: Container(
+            height: double.maxFinite,
+            width: double.maxFinite,
+            margin: EdgeInsets.all(20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Container(
+                  margin: EdgeInsets.symmetric(vertical: 40),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        child: Text(
+                          "Check your email ",
+                          style: TextStyle(
+                              color: AppColor.color6,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsetsDirectional.symmetric(vertical: 10),
+                        child: Text(
+                          "we sent a reset link to aym.....@gmail.com enter 5 digit code that mentiond in the email",
+                          style: TextStyle(
                             color: AppColor.color6,
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    Container(
-                      margin: EdgeInsetsDirectional.symmetric(vertical: 10),
-                      child: Text(
-                        "we sent a reset link to aym.....@gmail.com enter 5 digit code that mentiond in the email",
-                        style: TextStyle(
-                          color: AppColor.color6,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: List.generate(5, (index) {
-                  return SizedBox(
-                    width: 56,
-                    height: 56,
-                    child: RawKeyboardListener(
-                      focusNode: FocusNode(),
-                      onKey: (event) => _onKey(event, index),
-                      child: TextField(
-                        controller: _controllers[index],
-                        focusNode: _focusNodes[index],
-                        textAlign: TextAlign.center,
-                        maxLength: 1,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        onChanged: (value) => _onChanged(value, index),
-                        decoration: InputDecoration(
-                          counterText: '',
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: AppColor.color6),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide(color: AppColor.color6),
                           ),
                         ),
-                        style: TextStyle(color: Colors.white),
                       ),
-                    ),
-                  );
-                }),
-              ),
-              Container(
-                margin: EdgeInsets.symmetric(vertical: 20),
-                height: 40,
-                width: double.infinity,
-                child: Ebotton(text: Text(
-        "Verfify code",
-        style: TextStyle(
-            color: AppColor.color1, fontWeight: FontWeight.bold, fontSize: 17),
-      ), navigation: () {}),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Haven’t got the email yet ?",
-                    style: TextStyle(color: AppColor.color6),
+                    ],
                   ),
-                  Tbotton(
-                      text: "Resend email",
-                      navigation: () {
-                        Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => Forgotpassword(),
-                            ));
-                      })
-                ],
-              )
-            ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: List.generate(5, (index) {
+                    return SizedBox(
+                      width: 56,
+                      height: 56,
+                      child: RawKeyboardListener(
+                        focusNode: FocusNode(),
+                        onKey: (event) => _onKey(event, index),
+                        child: TextField(
+                          controller: _controllers[index],
+                          focusNode: _focusNodes[index],
+                          textAlign: TextAlign.center,
+                          maxLength: 1,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          onChanged: (value) => _onChanged(value, index),
+                          decoration: InputDecoration(
+                            counterText: '',
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide(color: AppColor.color6),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide(color: AppColor.color6),
+                            ),
+                          ),
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    );
+                  }),
+                ),
+                Container(
+                  margin: EdgeInsets.symmetric(vertical: 20),
+                  height: 40,
+                  width: double.infinity,
+                  child: Ebotton(
+                      text: Text(
+                        "Verfify code",
+                        style: TextStyle(
+                            color: AppColor.color1,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 17),
+                      ),
+                      navigation: () {}),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Haven’t got the email yet ?",
+                      style: TextStyle(color: AppColor.color6),
+                    ),
+                    Tbotton(
+                        color: AppColor.color4,
+                        text: "Resend email",
+                        navigation: () {
+                          Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => Forgotpassword(),
+                              ));
+                        })
+                  ],
+                )
+              ],
+            ),
           ),
         ));
   }

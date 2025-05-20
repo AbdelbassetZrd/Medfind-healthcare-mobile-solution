@@ -2,26 +2,25 @@ import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 import 'package:medifind/models/Medicines.dart';
 import 'dart:convert';
+
 class MedicinesProvider extends ChangeNotifier {
   String brandname;
   MedicinesProvider({
     this.brandname = "",
-});
+  });
   bool isLoading = true;
   String error = "";
   List<Medicines> medicines = [];
 
-  void serchbybrandname ({
-    required String sbname
-  })
-  async{
-    brandname = sbname ;
+  void serchbybrandname({required String sbname}) async {
+    brandname = sbname;
     notifyListeners();
   }
 
   Future<void> getDatafromAPI() async {
     try {
-       String api = "http://192.168.223.229:3000/api/medicines/getMedicines?brandName=$brandname";
+      String api =
+          "http://172.20.10.4:3000/api/medicines/getMedicines?brandName=$brandname";
       /*String api ="";
       if(
       brandname==""
@@ -53,37 +52,33 @@ class MedicinesProvider extends ChangeNotifier {
   }
 }
 
-
 //------------------------------------------------------------------------------------------------------------------
 
-class familleProvider extends ChangeNotifier{
+class familleProvider extends ChangeNotifier {
   String familyname;
   String brandname;
   familleProvider({
     this.familyname = "",
     this.brandname = "",
-});
+  });
   bool isLoading = true;
   String error = "";
   List<Medicines> familles = [];
 
-  void serchbyfamname ({
-    required String sfamilyname
-})
-  async{
-    familyname = sfamilyname ;
+  void serchbyfamname({required String sfamilyname}) async {
+    familyname = sfamilyname;
     notifyListeners();
   }
-  void serchbybrandname ({
-    required String sbname
-  })
-  async{
-    brandname = sbname ;
+
+  void serchbybrandname({required String sbname}) async {
+    brandname = sbname;
     notifyListeners();
   }
+
   Future<void> getDatafromAPI() async {
     try {
-      String api = "http://192.168.223.229:3000/api/medicines/search?genericName=$familyname &brandName=$brandname ";
+      String api =
+          "http://172.20.10.4:3000/api/medicines/search?genericName=$familyname &brandName=$brandname ";
       http.Response response = await http.get(Uri.parse(api));
 
       if (response.statusCode == 200) {

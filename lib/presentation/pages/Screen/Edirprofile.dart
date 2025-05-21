@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
-import 'package:medifind/services/Authservice.dart';
 import 'package:medifind/static/color.dart';
 
 class EditProfilePage extends StatefulWidget {
@@ -113,8 +112,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
               );
 
               if (shouldLogout == true) {
-               
-
                 Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (context) => Signin()),
@@ -160,27 +157,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           ),
                         ),
                       ),
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: Container(
-                          height: 34,
-                          width: 34,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF3B82F6), // Blue button
-                            border: Border.all(
-                              color: Colors.white,
-                              width: 2,
-                            ),
-                            borderRadius: BorderRadius.circular(17),
-                          ),
-                          child: const Icon(
-                            Icons.camera_alt,
-                            color: Colors.white,
-                            size: 18,
-                          ),
-                        ),
-                      )
                     ],
                   ),
                 ),

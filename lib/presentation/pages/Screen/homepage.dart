@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medifind/presentation/pages/Screen/servicespages.dart/Tudolist.dart';
+import 'package:medifind/presentation/pages/Screen/servicespages.dart/remiderpage.dart';
 import 'package:medifind/static/color.dart';
 
 class Homepage extends StatefulWidget {
@@ -281,7 +282,7 @@ class ServicesSection extends StatelessWidget {
       },
       {
         'icon': Icons.medication_rounded,
-        'navigate': () => TodoListPage(),
+        'navigate': () => DoctorCalendarPage(),
       },
       {
         'icon': Icons.list_alt,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:medifind/static/color.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:hive/hive.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class DoctorCalendarPage extends StatefulWidget {
   @override
@@ -11,27 +13,103 @@ class _DoctorCalendarPageState extends State<DoctorCalendarPage> {
   CalendarFormat _calendarFormat = CalendarFormat.month;
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
+
+  late Box _appointmentsBox;
   Map<DateTime, List<String>> _appointments = {};
 
+  @override
+  void initState() {
+    super.initState();
+    _appointmentsBox = Hive.box('appointmentsBox');
+    _loadAppointmentsFromHive();
+  }
+
+  void _loadAppointmentsFromHive() {
+    final Map<String, dynamic> rawMap =
+        Map<String, dynamic>.from(_appointmentsBox.toMap());
+    setState(() {
+      _appointments = rawMap.map((key, value) {
+        final dateParts = key.split('-');
+        final date = DateTime(
+          int.parse(dateParts[0]),
+          int.parse(dateParts[1]),
+          int.parse(dateParts[2]),
+        );
+        return MapEntry(date, List<String>.from(value));
+      });
+    });
+  }
+
   List<String> _getEventsForDay(DateTime day) {
-    return _appointments[DateTime(day.year, day.month, day.day)] ?? [];
+    final dateKey = DateTime(day.year, day.month, day.day);
+    return _appointments[dateKey] ?? [];
   }
 
   void _addAppointment(String title) {
-    final date =
-        DateTime(_selectedDay!.year, _selectedDay!.month, _selectedDay!.day);
+    final date = DateTime(
+      _selectedDay!.year,
+      _selectedDay!.month,
+      _selectedDay!.day,
+    );
     if (_appointments[date] == null) {
       _appointments[date] = [];
     }
     _appointments[date]!.add(title);
+
+    _saveAppointmentsToHive();
     setState(() {});
+  }
+
+  void _saveAppointmentsToHive() {
+    final Map<String, List<String>> stringKeyMap = {};
+    _appointments.forEach((key, value) {
+      final keyString =
+          "${key.year.toString().padLeft(4, '0')}-${key.month.toString().padLeft(2, '0')}-${key.day.toString().padLeft(2, '0')}";
+      stringKeyMap[keyString] = value;
+    });
+    _appointmentsBox.putAll(stringKeyMap);
+  }
+
+  void _confirmDelete(BuildContext context, DateTime date, int index) async {
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("Delete Appointment"),
+        content: Text("Are you sure you want to delete this appointment?"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text("Delete"),
+          ),
+        ],
+      ),
+    );
+
+    if (shouldDelete ?? false) {
+      setState(() {
+        _appointments[date]?.removeAt(index);
+        final keyString =
+            "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
+
+        if (_appointments[date]!.isEmpty) {
+          _appointments.remove(date);
+          _appointmentsBox.delete(keyString); // 🧠 fix: remove from Hive too
+        } else {
+          _appointmentsBox.put(keyString, _appointments[date]);
+        }
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final horizontalPadding = size.width * 0.04; // 4% of screen width
-    final verticalPadding = size.height * 0.02; // 2% of screen height
+    final horizontalPadding = size.width * 0.04;
+    final verticalPadding = size.height * 0.02;
 
     return Scaffold(
       backgroundColor: AppColor.color1,
@@ -42,7 +120,7 @@ class _DoctorCalendarPageState extends State<DoctorCalendarPage> {
           "Doctor Appointments",
           style: TextStyle(
             fontFamily: "Gilroy-Bold",
-            fontSize: size.width * 0.05, // Responsive font size
+            fontSize: size.width * 0.05,
           ),
         ),
       ),
@@ -152,25 +230,36 @@ class _DoctorCalendarPageState extends State<DoctorCalendarPage> {
                           ),
                         ),
                       ),
-                      ...entry.value.map(
-                        (title) => ListTile(
-                          leading:
-                              Icon(Icons.event_note, color: AppColor.color6),
-                          title: Text(
-                            title,
-                            style: TextStyle(
-                              fontSize: size.width * 0.035,
-                              color: Colors.white,
+                      ...entry.value.asMap().entries.map(
+                        (entryMap) {
+                          final index = entryMap.key;
+                          final title = entryMap.value;
+
+                          return ListTile(
+                            leading:
+                                Icon(Icons.event_note, color: AppColor.color6),
+                            title: Text(
+                              title,
+                              style: TextStyle(
+                                fontSize: size.width * 0.035,
+                                color: Colors.white,
+                              ),
                             ),
-                          ),
-                          subtitle: Text(
-                            "Appointment on $formattedDate",
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: size.width * 0.03,
+                            subtitle: Text(
+                              "Appointment on $formattedDate",
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: size.width * 0.03,
+                              ),
                             ),
-                          ),
-                        ),
+                            trailing: IconButton(
+                              icon: Icon(Icons.delete, color: Colors.grey),
+                              onPressed: () {
+                                _confirmDelete(context, date, index);
+                              },
+                            ),
+                          );
+                        },
                       ),
                     ],
                   );

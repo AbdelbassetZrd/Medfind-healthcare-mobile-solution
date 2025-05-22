@@ -276,27 +276,15 @@ class ServicesSection extends StatelessWidget {
     // Services data
     final List<Map<String, dynamic>> services = [
       {
-        'title': 'Searche Pharmacy',
-        'icon': Icons.local_pharmacy_rounded,
-        'color': Colors.blue[100]!,
-        'navigate': () => TodoListPage(),
-      },
-      {
-        'title': 'Documents scanner',
         'icon': Icons.document_scanner_outlined,
-        'color': Colors.green[100]!,
         'navigate': () => TodoListPage(),
       },
       {
-        'title': 'Medication Reminder',
         'icon': Icons.medication_rounded,
-        'color': Colors.orange[100]!,
         'navigate': () => TodoListPage(),
       },
       {
-        'title': 'To Do',
         'icon': Icons.list_alt,
-        'color': Colors.purple[100]!,
         'navigate': () => TodoListPage(),
       },
     ];
@@ -332,10 +320,8 @@ class ServicesSection extends StatelessWidget {
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: padding,
-              mainAxisSpacing: padding,
-              childAspectRatio: 1.5,
+              crossAxisCount: 3,
+              crossAxisSpacing: screenWidth * 0.07,
             ),
             itemCount: services.length,
             itemBuilder: (context, index) {
@@ -350,26 +336,18 @@ class ServicesSection extends StatelessWidget {
                   }
                 },
                 child: Container(
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: services[index]['color'],
-                    borderRadius: BorderRadius.circular(15),
+                    color: AppColor.color6.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(50),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
                         services[index]['icon'],
-                        size: 30,
+                        size: screenWidth * 0.1,
                         color: AppColor.color6,
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        services[index]['title'],
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.color6,
-                        ),
                       ),
                     ],
                   ),

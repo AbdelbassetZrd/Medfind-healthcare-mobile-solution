@@ -213,6 +213,7 @@ class _TodoListPageState extends State<TodoListPage> {
   void _showAddTaskDialog(BuildContext context) {
     TodoCategory tempCategory = _selectedCategory;
     final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -236,52 +237,60 @@ class _TodoListPageState extends State<TodoListPage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     "Add New Task",
                     style: TextStyle(
-                      fontSize: 20,
+                      fontSize: screenWidth * 0.055,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0A2855),
+                      color: const Color(0xFF0A2855),
                     ),
                   ),
-                  SizedBox(height: screenWidth * 0.04),
+                  SizedBox(height: screenHeight * 0.02),
                   TextField(
                     controller: _titleController,
-                    decoration: const InputDecoration(
+                    style: TextStyle(fontSize: screenWidth * 0.045),
+                    decoration: InputDecoration(
                       labelText: "Task Title",
-                      border: OutlineInputBorder(),
+                      labelStyle: TextStyle(fontSize: screenWidth * 0.04),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
-                  SizedBox(height: screenWidth * 0.03),
+                  SizedBox(height: screenHeight * 0.015),
                   TextField(
                     controller: _descriptionController,
-                    decoration: const InputDecoration(
+                    style: TextStyle(fontSize: screenWidth * 0.042),
+                    decoration: InputDecoration(
                       labelText: "Description (Optional)",
-                      border: OutlineInputBorder(),
+                      labelStyle: TextStyle(fontSize: screenWidth * 0.038),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
-                  SizedBox(height: screenWidth * 0.03),
+                  SizedBox(height: screenHeight * 0.015),
                   TextField(
                     controller: _timeController,
-                    decoration: const InputDecoration(
+                    style: TextStyle(fontSize: screenWidth * 0.042),
+                    decoration: InputDecoration(
                       labelText: "Time/Date",
-                      border: OutlineInputBorder(),
-                      suffixIcon: Icon(Icons.calendar_today),
+                      labelStyle: TextStyle(fontSize: screenWidth * 0.038),
+                      border: const OutlineInputBorder(),
+                      suffixIcon:
+                          Icon(Icons.calendar_today, size: screenWidth * 0.06),
                     ),
                     onTap: () {
                       // Show date/time picker
                     },
                   ),
-                  SizedBox(height: screenWidth * 0.04),
-                  const Text(
+                  SizedBox(height: screenHeight * 0.02),
+                  Text(
                     "Category:",
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
+                      fontSize: screenWidth * 0.042,
                     ),
                   ),
-                  SizedBox(height: screenWidth * 0.02),
+                  SizedBox(height: screenHeight * 0.01),
                   SizedBox(
-                    height: 60,
+                    height: screenHeight * 0.08,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
                       children: [
@@ -314,16 +323,17 @@ class _TodoListPageState extends State<TodoListPage> {
                       ],
                     ),
                   ),
-                  SizedBox(height: screenWidth * 0.05),
+                  SizedBox(height: screenHeight * 0.025),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF7C9CD9),
-                        padding:
-                            EdgeInsets.symmetric(vertical: screenWidth * 0.04),
+                        padding: EdgeInsets.symmetric(
+                            vertical: screenHeight * 0.022),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius:
+                              BorderRadius.circular(screenWidth * 0.03),
                         ),
                       ),
                       onPressed: () {
@@ -348,11 +358,11 @@ class _TodoListPageState extends State<TodoListPage> {
                           Navigator.pop(context);
                         }
                       },
-                      child: const Text(
+                      child: Text(
                         "Add Task",
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 16,
+                          fontSize: screenWidth * 0.045,
                           color: Colors.white,
                         ),
                       ),
@@ -374,16 +384,18 @@ class _TodoListPageState extends State<TodoListPage> {
     void Function(TodoCategory) onTap,
   ) {
     final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
     final isSelected = selected == category;
     return GestureDetector(
       onTap: () => onTap(category),
       child: Container(
         width: screenWidth * 0.4,
-        margin: const EdgeInsets.only(right: 12),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        margin: EdgeInsets.only(right: screenWidth * 0.025),
+        padding: EdgeInsets.symmetric(
+            horizontal: screenWidth * 0.04, vertical: screenHeight * 0.012),
         decoration: BoxDecoration(
           color: Colors.grey.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(screenWidth * 0.03),
           border: Border.all(
             color: isSelected
                 ? _getCategoryColor(category)
@@ -395,15 +407,16 @@ class _TodoListPageState extends State<TodoListPage> {
           children: [
             Icon(
               _getCategoryIcon(category),
-              color: Colors.grey,
-              size: 18,
+              color: isSelected ? _getCategoryColor(category) : Colors.grey,
+              size: screenWidth * 0.055,
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: screenWidth * 0.02),
             Text(
               label,
               style: TextStyle(
-                color: Colors.grey,
+                color: isSelected ? _getCategoryColor(category) : Colors.grey,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                fontSize: screenWidth * 0.032,
               ),
             ),
           ],

@@ -20,7 +20,11 @@ class _NavigationBarExampleState extends State<NavigationBarExample> {
     map(),
     Homepage(),
     Medicinespage(),
-    EditProfilePage(),
+    EditProfilePage(
+      firstName: '', // Provide appropriate value
+      lastName: '',  // Provide appropriate value
+      email: '',     // Provide appropriate value
+    ),
   ];
 
   @override

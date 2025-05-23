@@ -97,7 +97,7 @@ class _DoctorCalendarPageState extends State<DoctorCalendarPage> {
 
         if (_appointments[date]!.isEmpty) {
           _appointments.remove(date);
-          _appointmentsBox.delete(keyString); // 🧠 fix: remove from Hive too
+          _appointmentsBox.delete(keyString);
         } else {
           _appointmentsBox.put(keyString, _appointments[date]);
         }
@@ -124,150 +124,155 @@ class _DoctorCalendarPageState extends State<DoctorCalendarPage> {
           ),
         ),
       ),
-      body: Column(
-        children: [
-          Container(
-            margin: EdgeInsets.symmetric(
-              horizontal: horizontalPadding,
-              vertical: verticalPadding,
-            ),
-            child: Material(
-              elevation: 4,
-              borderRadius: BorderRadius.circular(16),
-              color: Colors.white,
-              child: Padding(
-                padding: EdgeInsets.all(size.width * 0.04),
-                child: TableCalendar(
-                  firstDay: DateTime.utc(2020, 1, 1),
-                  lastDay: DateTime.utc(2030, 12, 31),
-                  focusedDay: _focusedDay,
-                  calendarFormat: _calendarFormat,
-                  selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
-                  onDaySelected: (selectedDay, focusedDay) {
-                    setState(() {
-                      _selectedDay = selectedDay;
-                      _focusedDay = focusedDay;
-                    });
-                  },
-                  calendarStyle: CalendarStyle(
-                    defaultTextStyle: TextStyle(color: Colors.black),
-                    weekendTextStyle: TextStyle(color: Colors.black),
-                    selectedTextStyle: TextStyle(color: Colors.white),
-                    selectedDecoration: BoxDecoration(
-                      color: Colors.blue,
-                      shape: BoxShape.circle,
-                    ),
-                    todayTextStyle: TextStyle(color: Colors.white),
-                    todayDecoration: BoxDecoration(
-                      color: Colors.green,
-                      shape: BoxShape.circle,
-                    ),
-                    outsideTextStyle: TextStyle(color: Colors.grey),
-                    outsideDaysVisible: false,
-                  ),
-                  headerStyle: HeaderStyle(
-                    formatButtonVisible: false,
-                    titleCentered: true,
-                    titleTextStyle: TextStyle(
-                      fontSize: size.width * 0.045,
-                      fontWeight: FontWeight.bold,
+      resizeToAvoidBottomInset: true,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(
+            left: horizontalPadding,
+            right: horizontalPadding,
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Calendar
+              Container(
+                margin: EdgeInsets.symmetric(vertical: verticalPadding),
+                child: Material(
+                  elevation: 4,
+                  borderRadius: BorderRadius.circular(16),
+                  color: Colors.white,
+                  child: Padding(
+                    padding: EdgeInsets.all(size.width * 0.04),
+                    child: TableCalendar(
+                      firstDay: DateTime.utc(2020, 1, 1),
+                      lastDay: DateTime.utc(2030, 12, 31),
+                      focusedDay: _focusedDay,
+                      calendarFormat: _calendarFormat,
+                      selectedDayPredicate: (day) =>
+                          isSameDay(_selectedDay, day),
+                      onDaySelected: (selectedDay, focusedDay) {
+                        setState(() {
+                          _selectedDay = selectedDay;
+                          _focusedDay = focusedDay;
+                        });
+                      },
+                      calendarStyle: CalendarStyle(
+                        defaultTextStyle: TextStyle(color: Colors.black),
+                        weekendTextStyle: TextStyle(color: Colors.black),
+                        selectedTextStyle: TextStyle(color: Colors.white),
+                        selectedDecoration: BoxDecoration(
+                          color: Colors.blue,
+                          shape: BoxShape.circle,
+                        ),
+                        todayTextStyle: TextStyle(color: Colors.white),
+                        todayDecoration: BoxDecoration(
+                          color: Colors.green,
+                          shape: BoxShape.circle,
+                        ),
+                        outsideTextStyle: TextStyle(color: Colors.grey),
+                        outsideDaysVisible: false,
+                      ),
+                      headerStyle: HeaderStyle(
+                        formatButtonVisible: false,
+                        titleCentered: true,
+                        titleTextStyle: TextStyle(
+                          fontSize: size.width * 0.045,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ),
-          SizedBox(height: size.height * 0.01),
-          ElevatedButton(
-            onPressed: _selectedDay == null
-                ? null
-                : () async {
-                    final title = await showDialog<String>(
-                      context: context,
-                      builder: (context) => AddAppointmentDialog(),
-                    );
-                    if (title != null && title.trim().isNotEmpty) {
-                      _addAppointment(title);
-                    }
-                  },
-            child: Text(
-              "Add Appointment",
-              style: TextStyle(
-                fontSize: size.width * 0.045,
-                fontFamily: "Gilroy-Bold",
-                color: AppColor.color6,
-              ),
-            ),
-          ),
-          SizedBox(height: size.height * 0.01),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: (_appointments.entries
-                        .where((entry) => entry.value.isNotEmpty)
-                        .toList()
-                      ..sort((a, b) => a.key.compareTo(b.key)))
-                    .map<Widget>((entry) {
-                  final date = entry.key;
-                  final formattedDate =
-                      "${date.day}/${date.month}/${date.year}";
-
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: horizontalPadding,
-                          vertical: verticalPadding / 2,
-                        ),
-                        child: Text(
-                          formattedDate,
-                          style: TextStyle(
-                            color: AppColor.color6,
-                            fontWeight: FontWeight.bold,
-                            fontSize: size.width * 0.04,
-                          ),
-                        ),
-                      ),
-                      ...entry.value.asMap().entries.map(
-                        (entryMap) {
-                          final index = entryMap.key;
-                          final title = entryMap.value;
-
-                          return ListTile(
-                            leading:
-                                Icon(Icons.event_note, color: AppColor.color6),
-                            title: Text(
-                              title,
-                              style: TextStyle(
-                                fontSize: size.width * 0.035,
-                                color: Colors.white,
-                              ),
-                            ),
-                            subtitle: Text(
-                              "Appointment on $formattedDate",
-                              style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: size.width * 0.03,
-                              ),
-                            ),
-                            trailing: IconButton(
-                              icon: Icon(Icons.delete, color: Colors.grey),
-                              onPressed: () {
-                                _confirmDelete(context, date, index);
-                              },
-                            ),
+              // Button
+              Center(
+                child: ElevatedButton(
+                  onPressed: _selectedDay == null
+                      ? null
+                      : () async {
+                          final title = await showDialog<String>(
+                            context: context,
+                            builder: (context) => AddAppointmentDialog(),
                           );
+                          if (title != null && title.trim().isNotEmpty) {
+                            _addAppointment(title);
+                          }
                         },
-                      ),
-                    ],
-                  );
-                }).toList(),
+                  child: Text(
+                    "Add Appointment",
+                    style: TextStyle(
+                      fontSize: size.width * 0.045,
+                      fontFamily: "Gilroy-Bold",
+                      color: AppColor.color6,
+                    ),
+                  ),
+                ),
               ),
-            ),
+              SizedBox(height: size.height * 0.01),
+              // Appointment List
+              ...(_appointments.entries
+                      .where((entry) => entry.value.isNotEmpty)
+                      .toList()
+                    ..sort((a, b) => a.key.compareTo(b.key)))
+                  .map<Widget>((entry) {
+                final date = entry.key;
+                final formattedDate = "${date.day}/${date.month}/${date.year}";
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: verticalPadding / 2,
+                      ),
+                      child: Text(
+                        formattedDate,
+                        style: TextStyle(
+                          color: AppColor.color6,
+                          fontWeight: FontWeight.bold,
+                          fontSize: size.width * 0.04,
+                        ),
+                      ),
+                    ),
+                    ...entry.value.asMap().entries.map(
+                      (entryMap) {
+                        final index = entryMap.key;
+                        final title = entryMap.value;
+
+                        return ListTile(
+                          leading:
+                              Icon(Icons.event_note, color: AppColor.color6),
+                          title: Text(
+                            title,
+                            style: TextStyle(
+                              fontSize: size.width * 0.035,
+                              color: Colors.white,
+                            ),
+                          ),
+                          subtitle: Text(
+                            "Appointment on $formattedDate",
+                            style: TextStyle(
+                              color: Colors.grey,
+                              fontSize: size.width * 0.03,
+                            ),
+                          ),
+                          trailing: IconButton(
+                            icon: Icon(Icons.delete, color: Colors.grey),
+                            onPressed: () {
+                              _confirmDelete(context, date, index);
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                );
+              }).toList(),
+              SizedBox(height: 24),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -287,9 +292,22 @@ class AddAppointmentDialog extends StatelessWidget {
           color: AppColor.color6,
         ),
       ),
-      content: TextField(
-        controller: controller,
-        decoration: InputDecoration(labelText: "Doctor appointment note"),
+      content: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.3,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: controller,
+                decoration:
+                    InputDecoration(labelText: "Doctor appointment note"),
+              ),
+            ],
+          ),
+        ),
       ),
       actions: [
         TextButton(

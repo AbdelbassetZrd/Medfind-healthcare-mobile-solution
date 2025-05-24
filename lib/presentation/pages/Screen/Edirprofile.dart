@@ -1,7 +1,4 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/static/color.dart';
@@ -23,9 +20,9 @@ class EditProfilePage extends StatefulWidget {
 
 class _EditProfilePageState extends State<EditProfilePage> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _firstNameController;
-  late final TextEditingController _lastNameController;
-  late final TextEditingController _emailController;
+  final TextEditingController _firstNameController = TextEditingController();
+  final TextEditingController _lastNameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
 
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _currentPasswordController =
@@ -38,7 +35,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
   bool _obscureCurrentPassword = true;
   bool _obscureNewPassword = true;
   bool _obscureConfirmPassword = true;
-  bool _isLoading = true;
 
   @override
   void dispose() {
@@ -122,152 +118,142 @@ class _EditProfilePageState extends State<EditProfilePage> {
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         centerTitle: true,
       ),
-      body: _isLoading
-          ? Center(child: CircularProgressIndicator())
-          : SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Center(
-                        child: CircleAvatar(
-                          radius: 50,
-                          backgroundColor: const Color(0xFFD4E2F9),
-                          child: Text(
-                            _firstNameController.text.isNotEmpty
-                                ? _firstNameController.text
-                                    .trim()[0]
-                                    .toUpperCase()
-                                : '?',
-                            style: const TextStyle(
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF3B82F6),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: CircleAvatar(
+                    radius: 50,
+                    backgroundColor: const Color(0xFFD4E2F9),
+                    child: Text(
+                      "AM",
+                      style: const TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF3B82F6),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                _buildCard(
+                    "Personal Information",
+                    Column(
+                      children: [
+                        _buildTextField(
+                            controller: _firstNameController,
+                            label: "First Name",
+                            icon: Icons.person_outline),
+                        const SizedBox(height: 16),
+                        _buildTextField(
+                            controller: _lastNameController,
+                            label: "Last Name",
+                            icon: Icons.person_outline),
+                        const SizedBox(height: 16),
+                        _buildTextField(
+                            controller: _emailController,
+                            label: "Email",
+                            icon: Icons.email_outlined,
+                            keyboardType: TextInputType.emailAddress),
+                        const SizedBox(height: 16),
+                        _buildTextField(
+                            controller: _phoneController,
+                            label: "Phone Number",
+                            icon: Icons.phone_outlined,
+                            keyboardType: TextInputType.phone),
+                        const SizedBox(height: 16),
+                        InkWell(
+                          onTap: () => _selectDate(context),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 16),
+                            decoration: BoxDecoration(
+                                color: Colors.grey[100],
+                                borderRadius: BorderRadius.circular(12)),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.calendar_today,
+                                    color: Color(0xFF3B82F6), size: 20),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                    child: Text(
+                                        "${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}",
+                                        style: const TextStyle(
+                                            color: Colors.black87,
+                                            fontSize: 16))),
+                                const Icon(Icons.arrow_drop_down,
+                                    color: Colors.grey),
+                              ],
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 24),
-                      _buildCard(
-                          "Personal Information",
-                          Column(
-                            children: [
-                              _buildTextField(
-                                  controller: _firstNameController,
-                                  label: "First Name",
-                                  icon: Icons.person_outline),
-                              const SizedBox(height: 16),
-                              _buildTextField(
-                                  controller: _lastNameController,
-                                  label: "Last Name",
-                                  icon: Icons.person_outline),
-                              const SizedBox(height: 16),
-                              _buildTextField(
-                                  controller: _emailController,
-                                  label: "Email",
-                                  icon: Icons.email_outlined,
-                                  keyboardType: TextInputType.emailAddress),
-                              const SizedBox(height: 16),
-                              _buildTextField(
-                                  controller: _phoneController,
-                                  label: "Phone Number",
-                                  icon: Icons.phone_outlined,
-                                  keyboardType: TextInputType.phone),
-                              const SizedBox(height: 16),
-                              InkWell(
-                                onTap: () => _selectDate(context),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 16, vertical: 16),
-                                  decoration: BoxDecoration(
-                                      color: Colors.grey[100],
-                                      borderRadius: BorderRadius.circular(12)),
-                                  child: Row(
-                                    children: [
-                                      const Icon(Icons.calendar_today,
-                                          color: Color(0xFF3B82F6), size: 20),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                          child: Text(
-                                              "${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}",
-                                              style: const TextStyle(
-                                                  color: Colors.black87,
-                                                  fontSize: 16))),
-                                      const Icon(Icons.arrow_drop_down,
-                                          color: Colors.grey),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          )),
-                      const SizedBox(height: 16),
-                      _buildCard(
-                          "Change Password",
-                          Column(
-                            children: [
-                              _buildPasswordField(
-                                  controller: _currentPasswordController,
-                                  label: "Current Password",
-                                  obscureText: _obscureCurrentPassword,
-                                  onToggle: () => setState(() =>
-                                      _obscureCurrentPassword =
-                                          !_obscureCurrentPassword)),
-                              const SizedBox(height: 16),
-                              _buildPasswordField(
-                                  controller: _newPasswordController,
-                                  label: "New Password",
-                                  obscureText: _obscureNewPassword,
-                                  onToggle: () => setState(() =>
-                                      _obscureNewPassword =
-                                          !_obscureNewPassword)),
-                              const SizedBox(height: 16),
-                              _buildPasswordField(
-                                  controller: _confirmPasswordController,
-                                  label: "Confirm Password",
-                                  obscureText: _obscureConfirmPassword,
-                                  onToggle: () => setState(() =>
-                                      _obscureConfirmPassword =
-                                          !_obscureConfirmPassword)),
-                              Tbotton(
-                                  color: AppColor.color6,
-                                  text: "forgot passwrod!",
-                                  navigation: () {}),
-                            ],
-                          )),
-                      const SizedBox(height: 32),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 56,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            if (_formKey.currentState!.validate()) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                    content:
-                                        Text('Profile updated successfully')),
-                              );
-                            }
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF3B82F6),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12)),
-                          ),
-                          child: const Text('Save Changes',
-                              style: TextStyle(
-                                  fontSize: 16, fontWeight: FontWeight.w600)),
-                        ),
-                      ),
-                    ],
+                      ],
+                    )),
+                const SizedBox(height: 16),
+                _buildCard(
+                    "Change Password",
+                    Column(
+                      children: [
+                        _buildPasswordField(
+                            controller: _currentPasswordController,
+                            label: "Current Password",
+                            obscureText: _obscureCurrentPassword,
+                            onToggle: () => setState(() =>
+                                _obscureCurrentPassword =
+                                    !_obscureCurrentPassword)),
+                        const SizedBox(height: 16),
+                        _buildPasswordField(
+                            controller: _newPasswordController,
+                            label: "New Password",
+                            obscureText: _obscureNewPassword,
+                            onToggle: () => setState(() =>
+                                _obscureNewPassword = !_obscureNewPassword)),
+                        const SizedBox(height: 16),
+                        _buildPasswordField(
+                            controller: _confirmPasswordController,
+                            label: "Confirm Password",
+                            obscureText: _obscureConfirmPassword,
+                            onToggle: () => setState(() =>
+                                _obscureConfirmPassword =
+                                    !_obscureConfirmPassword)),
+                        Tbotton(
+                            color: AppColor.color6,
+                            text: "forgot passwrod!",
+                            navigation: () {}),
+                      ],
+                    )),
+                const SizedBox(height: 32),
+                SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                            content: Text('Profile updated successfully')),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF3B82F6),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
+                    ),
+                    child: const Text('Save Changes',
+                        style: TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w600)),
                   ),
                 ),
-              ),
+              ],
             ),
+          ),
+        ),
+      ),
     );
   }
 

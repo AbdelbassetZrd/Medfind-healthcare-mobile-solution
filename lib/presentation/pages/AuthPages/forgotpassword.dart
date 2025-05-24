@@ -83,7 +83,16 @@ class _ForgotpasswordState extends State<Forgotpassword> {
                             fontWeight: FontWeight.bold,
                             fontSize: 17),
                       ),
-                      navigation: () {}),
+                      navigation: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => Checkemail(
+
+                            ),
+                          ),
+                        );
+                      }),
                 ),
               ],
             ),

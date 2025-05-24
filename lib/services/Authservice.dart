@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:medifind/models/user.dart';
 
 class AuthService {
-  final String baseUrl = 'http://192.168.223.229:3000/api/users/signup';
+  final String baseUrl = 'http://172.20.10.4:3000/api/users/signup';
 
   Future<bool> signUp(User user) async {
     try {
@@ -27,7 +27,7 @@ class AuthService {
 }
 
 class AuthService2 {
-  final String baseUrl = 'http://192.168.223.229:3000/api/users/login';
+  final String baseUrl = 'http://172.20.10.4:3000/api/users/login';
 
   Future<String?> signIn(User2 user) async {
     final url = Uri.parse(baseUrl);
@@ -54,6 +54,40 @@ class AuthService2 {
     } catch (e) {
       print('Error: $e');
       return null;
+    }
+  }
+
+  Future<String?> getToken() async {
+    final tokenBox = await Hive.openBox('tokenBox');
+    return tokenBox.get('token');
+  }
+
+  Future<void> logout() async {
+    final tokenBox = await Hive.openBox('tokenBox');
+    await tokenBox.delete('token');
+    await tokenBox.close();
+  }
+}
+
+class ApiService {
+  final String baseUrl = 'http://172.20.10.4:3000';
+
+  Future<Map<String, dynamic>> getUserProfile(String token) async {
+    final response = await http.get(
+      Uri.parse('$baseUrl/api/users/me'),
+      headers: {
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json',
+      },
+    );
+
+    print('Response Code: ${response.statusCode}');
+    print('Response Body: ${response.body}');
+
+    if (response.statusCode == 200) {
+      return json.decode(response.body);
+    } else {
+      throw Exception('Failed to load profile: ${response.statusCode}');
     }
   }
 }

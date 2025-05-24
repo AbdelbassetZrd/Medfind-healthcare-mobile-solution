@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 import 'package:medifind/presentation/pages/Screen/famillepage.dart';
 import 'package:medifind/static/color.dart';
 class Meddetailles extends StatefulWidget {

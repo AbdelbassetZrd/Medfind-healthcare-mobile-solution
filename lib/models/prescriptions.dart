@@ -16,8 +16,8 @@ class Prescription {
 
   factory Prescription.fromJson(Map<String, dynamic> json) {
     return Prescription(
-      id: json["_id"]??'',
-      doctor: Doctor.fromJson(json["doctor"]),
+      id: json["_id"],
+      doctor: Doctor.fromJson(json["doctor"] ?? {}),
       user: json["user"],
       medicines: List<Medicines>.from(json["medicines"].map((x) => Medicines.fromJson(x))),
       createdAt: json["createdAt"],
@@ -42,11 +42,11 @@ class Doctor {
 
   factory Doctor.fromJson(Map<String, dynamic> json) {
     return Doctor(
-      id: json["_id"],
-      firstName: json["Firstname"],
-      lastName: json["Lastname"],
-      email: json["email"],
-      agreeToTerms: json["agreeToTerms"],
+      id: json["_id"]??'',
+      firstName: json["Firstname"]??'',
+      lastName: json["Lastname"]??'',
+      email: json["email"]??'',
+      agreeToTerms: json["agreeToTerms"]??false,
     );
   }
 }

@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:medifind/presentation/pages/Screen/servicespages.dart/Tudolist.dart';
 import 'package:medifind/presentation/pages/Screen/servicespages.dart/remiderpage.dart';
 import 'package:medifind/static/color.dart';
+import 'package:provider/provider.dart';
+
+import '../../../models/prescriptions.dart';
+import '../../../providers/prescription_provider.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -54,6 +58,9 @@ class _HomepageState extends State<Homepage> {
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<PrescriptionProvider>(context);
+    provider.getDatafromAPI();
+    List<Prescription> prescriptions = provider.prescriptions;
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
     final padding = screenWidth * 0.04;
@@ -82,6 +89,91 @@ class _HomepageState extends State<Homepage> {
                 child: ServicesSection(),
               ),
               SizedBox(height: padding * 2),
+              prescriptions.isNotEmpty
+                  ? Container(
+                margin: EdgeInsets.symmetric(horizontal: 8),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 10,
+                      offset: Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: padding,
+                    vertical: padding * 0.5,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Latest prescription ",
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: AppColor.color6,
+                        ),
+                      ),
+                      SizedBox(height: screenWidth * 0.08),
+                      Text(
+                        "Doctor name : ${prescriptions[0].doctor.firstName} ${prescriptions[0].doctor.lastName}",
+                        style: TextStyle(fontSize: screenWidth * 0.035),
+                      ),
+                      Text(
+                        "Date : ${prescriptions[0].createdAt}",
+                        style: TextStyle(fontSize: screenWidth * 0.035),
+                      ),
+                      Text(
+                        'Email: ${prescriptions[0].doctor.email}',
+                        style: TextStyle(fontSize: screenWidth * 0.035),
+                      ),
+                      Text(
+                        'Phone: ${prescriptions[0].doctor.id}',
+                        style: TextStyle(fontSize: screenWidth * 0.035),
+                      ),
+                      SizedBox(height: screenHeight * 0.01),
+                      Text(
+                        'Medications:',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Container(
+                        width: screenWidth,
+                        padding: EdgeInsets.all(padding * 0.5),
+                        margin: EdgeInsets.only(top: padding * 0.5),
+                        decoration: BoxDecoration(
+                          color: Colors.blueGrey[100],
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: prescriptions[0].medicines
+                              .map((med) => Text(
+                            med.brandName,
+                            style: TextStyle(
+                              fontSize: screenWidth * 0.05,
+                              color: AppColor.color6,
+                            ),
+                          ))
+                              .toList(),
+                        ),
+                      ),
+                      SizedBox(height: screenHeight * 0.01),
+                      Text(
+                        'We appreciate your confidence.',
+                        style: TextStyle(fontSize: screenWidth * 0.035),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+                  : SizedBox.shrink(),
+
+
             ],
           ),
         ),

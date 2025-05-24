@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:medifind/models/user.dart';
 
 class AuthService {
-  final String baseUrl = 'http://172.20.10.4:3000/api/users/signup';
+  final String baseUrl = 'http://192.168.15.103:3000/api/users/signup';
   Future<bool> signUp(User user) async {
     try {
       print(jsonEncode(user.toJson()));
@@ -25,7 +25,7 @@ class AuthService {
 }
 
 class AuthService2 {
-  final String baseUrl = 'http://172.20.10.4:3000/api/users/login';
+  final String baseUrl = 'http://192.168.15.103:3000/api/users/login';
 
   Future<String?> signIn(User2 user) async {
     final url = Uri.parse(baseUrl);

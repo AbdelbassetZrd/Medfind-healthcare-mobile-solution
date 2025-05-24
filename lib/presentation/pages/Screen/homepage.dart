@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:medifind/models/prescriptions.dart';
+import 'package:medifind/presentation/pages/Screen/servicespages.dart/Tudolist.dart';
+import 'package:medifind/presentation/pages/Screen/servicespages.dart/remiderpage.dart';
 import 'package:medifind/static/color.dart';
 
 class Homepage extends StatefulWidget {
@@ -31,10 +32,6 @@ class _HomepageState extends State<Homepage> {
     },
   ];
 
-
-
-  List<bool> _expanded = [];
-
   @override
   void initState() {
     super.initState();
@@ -47,7 +44,6 @@ class _HomepageState extends State<Homepage> {
         });
       }
     });
-    
   }
 
   @override
@@ -79,26 +75,17 @@ class _HomepageState extends State<Homepage> {
                   });
                 },
               ),
-
               SizedBox(height: screenHeight * 0.06),
-
               // Second Widget: Services Section
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: padding),
                 child: ServicesSection(),
               ),
-
               SizedBox(height: padding * 2),
-
-              // Third Widget: Recent Prescriptions Section
-             
-              // Space at bottom for navigation bar
-              SizedBox(height: 70),
             ],
           ),
         ),
       ),
-      // Note: Navigation bar is not included here as requested
     );
   }
 }
@@ -134,12 +121,29 @@ class AnnouncementSection extends StatelessWidget {
         children: [
           // App logo icon
           Positioned(
-            left: screenWidth * 0.05,
-            top: screenWidth * 0.05,
-            child: Icon(
-              Icons.medical_information_outlined,
-              color: Colors.white,
-              size: 35,
+            left: screenWidth * 0.04,
+            top: screenWidth * 0.07,
+            child: ShaderMask(
+              shaderCallback: (Rect bounds) {
+                return LinearGradient(
+                  colors: [
+                    Colors.blue,
+                    Colors.purple
+                  ], // Choose your gradient colors
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ).createShader(bounds);
+              },
+              child: Text(
+                "medifind",
+                style: TextStyle(
+                  color: Colors
+                      .white, // This color will be replaced by the gradient
+                  fontSize: 27,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: "Gilroy-Bold",
+                ),
+              ),
             ),
           ),
 
@@ -273,28 +277,16 @@ class ServicesSection extends StatelessWidget {
     // Services data
     final List<Map<String, dynamic>> services = [
       {
-        'title': 'Searche Pharmacy',
-        'icon': Icons.local_pharmacy_rounded,
-        'color': Colors.blue[100]!,
-        'navigate': '',
-      },
-      {
-        'title': 'Documents scanner',
         'icon': Icons.document_scanner_outlined,
-        'color': Colors.green[100]!,
-        'navigate': '',
+        'navigate': () => TodoListPage(),
       },
       {
-        'title': 'Medication Reminder',
         'icon': Icons.medication_rounded,
-        'color': Colors.orange[100]!,
-        'navigate': '',
+        'navigate': () => DoctorCalendarPage(),
       },
       {
-        'title': 'To Do',
         'icon': Icons.list_alt,
-        'color': Colors.purple[100]!,
-        'navigate': '',
+        'navigate': () => TodoListPage(),
       },
     ];
 
@@ -329,36 +321,34 @@ class ServicesSection extends StatelessWidget {
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: padding,
-              mainAxisSpacing: padding,
-              childAspectRatio: 1.5,
+              crossAxisCount: 3,
+              crossAxisSpacing: screenWidth * 0.07,
             ),
             itemCount: services.length,
             itemBuilder: (context, index) {
               return GestureDetector(
-                onTap: () {},
+                onTap: () {
+                  final destination = services[index]['navigate'];
+                  if (destination != null && destination != '') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => destination()),
+                    );
+                  }
+                },
                 child: Container(
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: services[index]['color'],
-                    borderRadius: BorderRadius.circular(15),
+                    color: AppColor.color6.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(50),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
                         services[index]['icon'],
-                        size: 30,
+                        size: screenWidth * 0.1,
                         color: AppColor.color6,
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        services[index]['title'],
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.color6,
-                        ),
                       ),
                     ],
                   ),
@@ -366,52 +356,6 @@ class ServicesSection extends StatelessWidget {
               );
             },
           ),
-        ],
-      ),
-    );
-  }
-}
-
-// Widget 3: Recent Prescriptions Section
-class RecentPrescriptionsSection extends StatelessWidget {
-  final List<Prescription> prescriptions;
-  final double padding;
-
-  const RecentPrescriptionsSection({
-    Key? key,
-    required this.prescriptions,
-    required this.padding,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(padding),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 10,
-            offset: Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "Recent Prescriptions",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: AppColor.color6,
-            ),
-          ),
-          SizedBox(height: padding),
-
-         
         ],
       ),
     );

@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:medifind/presentation/pages/AuthPages/onboarding.dart';
 import 'package:medifind/presentation/widgets/splash.dart';
 import 'package:medifind/providers/medicines_provider.dart';
+import 'package:medifind/providers/pharmacies_provider.dart';
 import 'package:medifind/providers/prescription_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
-void main() {
-  runApp(
-    MedifindApp(),
-  );
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  await Hive.openBox('appointmentsBox');
+  runApp(MedifindApp());
 }
 
 class MedifindApp extends StatelessWidget {
@@ -21,7 +24,8 @@ class MedifindApp extends StatelessWidget {
           ChangeNotifierProvider(create: (context) => familleProvider()),
           ChangeNotifierProvider(
             create: (context) => PrescriptionProvider(),
-          )
+          ),
+          ChangeNotifierProvider(create: (context) => pharmaciesprovider())
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

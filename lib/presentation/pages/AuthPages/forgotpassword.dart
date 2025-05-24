@@ -3,7 +3,6 @@ import 'package:medifind/presentation/pages/AuthPages/checkemail.dart';
 import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/presentation/widgets/textfieldapp.dart';
-import 'package:medifind/services/Authservice.dart';
 import 'package:medifind/static/color.dart';
 
 class Forgotpassword extends StatefulWidget {
@@ -76,23 +75,24 @@ class _ForgotpasswordState extends State<Forgotpassword> {
                   height: 40,
                   width: double.infinity,
                   child: Ebotton(
-                      text: Text(
-                        "reset password",
-                        style: TextStyle(
-                            color: AppColor.color1,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 17),
-                      ),
-                      navigation: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => Checkemail(
-
-                            ),
+                    text: Text(
+                      "reset password",
+                      style: TextStyle(
+                          color: AppColor.color1,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 17),
+                    ),
+                    navigation: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Checkemail(
+                            email: forgotcontroller.text.trim(),
                           ),
-                        );
-                      }),
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ],
             ),

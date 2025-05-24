@@ -5,14 +5,17 @@ import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/static/color.dart';
 
 class Checkemail extends StatefulWidget {
+  final String email;
+
+  const Checkemail({super.key, required this.email});
   @override
   State<Checkemail> createState() => _CheckemailState();
 }
 
 class _CheckemailState extends State<Checkemail> {
   final List<TextEditingController> _controllers =
-      List.generate(5, (_) => TextEditingController());
-  final List<FocusNode> _focusNodes = List.generate(5, (_) => FocusNode());
+      List.generate(6, (_) => TextEditingController());
+  final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
 
   @override
   void initState() {
@@ -25,7 +28,7 @@ class _CheckemailState extends State<Checkemail> {
       _controllers[index].text = value[value.length - 1];
     }
 
-    if (value.isNotEmpty && index < 4) {
+    if (value.isNotEmpty && index < 5) {
       FocusScope.of(context).requestFocus(_focusNodes[index + 1]);
     }
   }
@@ -52,6 +55,7 @@ class _CheckemailState extends State<Checkemail> {
 
   @override
   Widget build(BuildContext context) {
+    final screenwidth = MediaQuery.of(context).size.width;
     return Scaffold(
         appBar: AppBar(
           backgroundColor: AppColor.color1,
@@ -83,7 +87,7 @@ class _CheckemailState extends State<Checkemail> {
                       Container(
                         margin: EdgeInsetsDirectional.symmetric(vertical: 10),
                         child: Text(
-                          "we sent a reset link to aym.....@gmail.com enter 5 digit code that mentiond in the email",
+                          "We sent a reset link to ${widget.email}. Enter the 6 digit code mentioned in the email.",
                           style: TextStyle(
                             color: AppColor.color6,
                           ),
@@ -94,10 +98,10 @@ class _CheckemailState extends State<Checkemail> {
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: List.generate(5, (index) {
+                  children: List.generate(6, (index) {
                     return SizedBox(
-                      width: 56,
-                      height: 56,
+                      width: screenwidth * 0.12,
+                      height: screenwidth * 0.12,
                       child: RawKeyboardListener(
                         focusNode: FocusNode(),
                         onKey: (event) => _onKey(event, index),

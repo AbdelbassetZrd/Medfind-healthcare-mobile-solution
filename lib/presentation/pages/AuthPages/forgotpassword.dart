@@ -3,6 +3,7 @@ import 'package:medifind/presentation/pages/AuthPages/checkemail.dart';
 import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/presentation/widgets/textfieldapp.dart';
+import 'package:medifind/services/Authservice.dart';
 import 'package:medifind/static/color.dart';
 
 class Forgotpassword extends StatefulWidget {
@@ -14,7 +15,6 @@ class Forgotpassword extends StatefulWidget {
 
 class _ForgotpasswordState extends State<Forgotpassword> {
   TextEditingController forgotcontroller = TextEditingController();
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -83,12 +83,7 @@ class _ForgotpasswordState extends State<Forgotpassword> {
                             fontWeight: FontWeight.bold,
                             fontSize: 17),
                       ),
-                      navigation: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => Checkemail()));
-                      }),
+                      navigation: () {}),
                 ),
               ],
             ),

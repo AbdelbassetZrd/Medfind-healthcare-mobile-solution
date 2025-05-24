@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
 import 'package:medifind/models/prescriptions.dart';
 
@@ -12,10 +13,17 @@ class PrescriptionProvider extends ChangeNotifier {
 
   Future<void> getDatafromAPI() async {
     try {
+      var tokenBox = Hive.box('tokenBox');
+      String? token = tokenBox.get('token');
+
+      if (token == null) {
+        print('No token found, please login');
+        return;
+      }
       final response = await http.get(
         Uri.parse(api),
         headers: {
-          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MGUxYTMxYmJiNWY1MjMwZTAyMmQ4ZCIsImlhdCI6MTc0NTg4MTQwNywiZXhwIjoxNzUzNjU3NDA3fQ.kzG99h52S7haSSxRjWp6loPoGr0uTRhWcWaxMlVSU7w",
+          "Authorization": "Bearer $token",
           "Content-Type": "application/json",
         },
       );

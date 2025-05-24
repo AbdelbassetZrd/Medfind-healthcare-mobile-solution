@@ -5,10 +5,6 @@ import 'package:medifind/models/user.dart';
 
 class AuthService {
   final String baseUrl = 'http://192.168.223.229:3000/api/users/signup';
-<<<<<<< HEAD
-  // Replace with your backend IP
-=======
->>>>>>> main
   Future<bool> signUp(User user) async {
     try {
       print(jsonEncode(user.toJson()));

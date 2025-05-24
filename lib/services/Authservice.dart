@@ -25,14 +25,8 @@ class AuthService {
   }
 }
 
-<<<<<<< HEAD
-class AuthService2 {
-  final String baseUrl =
-      'http://192.168.223.229:3000/api/users/login'; // <- Update this
-=======
 /*class AuthService2 {
   final String baseUrl = 'http://172.20.10.4:3000/api/users/login';
->>>>>>> main
 
   Future<String?> signIn(User2 user) async {
     final url = Uri.parse(baseUrl);

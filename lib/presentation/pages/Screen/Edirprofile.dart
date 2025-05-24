@@ -260,8 +260,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title,
-              style: const TextStyle(
-                  color: Color(0xFF1A365D),
+              style: TextStyle(
+                  color: AppColor.color1,
                   fontSize: 18,
                   fontWeight: FontWeight.w600)),
           const SizedBox(height: 16),

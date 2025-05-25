@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:medifind/models/user.dart';
 
 class AuthService {
-  final String baseUrl = 'http://172.20.10.4:3000';
+  final String baseUrl = 'http://172.20.10.6:3000';
 
   // Signup and send OTP
   Future<bool> signupAndSendOtp(User user,

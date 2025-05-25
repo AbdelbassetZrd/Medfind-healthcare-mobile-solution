@@ -4,11 +4,12 @@ import 'package:http/http.dart' as http;
 import 'package:medifind/models/user.dart';
 
 class AuthService {
-  final String baseUrl = 'http://172.20.10.6:3000';
+  final String baseUrl = 'http://192.168.176.229:3000';
 
   // Signup and send OTP
   Future<bool> signupAndSendOtp(User user,
       {String phone = '', String role = 'user'}) async {
+
     final url = Uri.parse('$baseUrl/api/users/signup');
     final Map<String, dynamic> requestBody = user.toJson()
       ..addAll({'phone': phone, 'role': role});
@@ -27,7 +28,9 @@ class AuthService {
 
   // Verify OTP
   Future<bool> verifyOtp(String email, String otp) async {
+
     final url = Uri.parse('$baseUrl/api/users/verify-otp');
+
     try {
       final response = await http.post(
         url,
@@ -41,7 +44,9 @@ class AuthService {
     }
   }
 
+
   // Resend OTP
+
   Future<bool> resendOtp(String email) async {
     final url = Uri.parse('$baseUrl/api/users/resend-otp');
     try {
@@ -56,6 +61,11 @@ class AuthService {
       return false;
     }
   }
+
+}
+
+class AuthService2 {
+
 
   // Sign In
   Future<String?> signIn(User2 user) async {
@@ -95,6 +105,10 @@ class AuthService {
     await tokenBox.delete('token');
     await tokenBox.close();
   }
+}
+
+class ApiService {
+  final String baseUrl = 'http://192.168.176.229:3000';
 
   // Get user profile
   Future<Map<String, dynamic>> getUserProfile(String token) async {
@@ -112,6 +126,11 @@ class AuthService {
       throw Exception('Failed to load profile: ${response.statusCode}');
     }
   }
+
+}
+
+class AuthService3 {
+ 
 
   // Forgot password
   Future<String?> forgotPassword(String email) async {

@@ -22,6 +22,7 @@ class _MeddetaillesState extends State<Meddetailles> {
           body: SafeArea(
               child: Container(
                 height: screenHeight ,
+                width: screenWidth,
                 decoration: BoxDecoration(
                   color: AppColor.color1,
                 ),
@@ -74,14 +75,14 @@ class _MeddetaillesState extends State<Meddetailles> {
                                 Center(
                                   child: Container(
                                     height: screenHeight*0.6,
-                                    width: screenWidth*0.8,
+                                    width: screenWidth*0.9,
                                     child: Card(
                                       color: AppColor.color6,
                                       margin: EdgeInsets.all(0.8),
                                       elevation: 10,
                                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                       child: Padding(
-                                        padding: EdgeInsets.all(16),
+                                        padding: EdgeInsets.all(10),
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start, // Align text from the start
                                           children: [
@@ -94,7 +95,7 @@ class _MeddetaillesState extends State<Meddetailles> {
                                             SizedBox(height: 10,),
                                             Row(
                                               children: [
-                                                Center(child: Text("FamilyName : ", style: TextStyle(fontSize: 20,fontFamily: "Gilroy-Bold",))),
+                                                Center(child: Text("FamilyName :", style: TextStyle(fontSize: 19,fontFamily: "Gilroy-Bold",))),
                                                 Container(
                                                   color: Colors.transparent,
                                                   height: screenWidth*0.1,
@@ -135,7 +136,7 @@ class _MeddetaillesState extends State<Meddetailles> {
                                                 Row(
                                                   children: [
                                                     Text("Recommended Dosage:", style: TextStyle(fontSize: 20, fontFamily: "Gilroy-Bold",)),
-                                                    Text("500 MG", style: TextStyle(fontSize: 20, fontFamily: "Gilroy-Regular",)),],
+                                                    Text("500 MG", style: TextStyle(fontSize: 17, fontFamily: "Gilroy-Regular",)),],
                                                 ),
                                                 Column(
                                                   children: [

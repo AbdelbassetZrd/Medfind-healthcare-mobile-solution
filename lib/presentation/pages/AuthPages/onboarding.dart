@@ -100,7 +100,7 @@ class _OnboardingState extends State<Onboarding> {
                                       fontFamily: "Gilroy-Bold",
                                       fontSize: screenWidth * 0.045,
                                       color: const Color(0xFF282B57),
-                                      height: 1.4,
+                                      height: screenWidth*0.003,
                                     ),
                                   ),
                                   CircleAvatar(
@@ -112,7 +112,7 @@ class _OnboardingState extends State<Onboarding> {
                                     contents[index].title,
                                     style: TextStyle(
                                       fontFamily: 'Gilroy-Bold',
-                                      fontSize: screenWidth * 0.07,
+                                      fontSize: screenWidth * 0.05,
                                       color: Colors.white70,
                                     ),
                                   ),

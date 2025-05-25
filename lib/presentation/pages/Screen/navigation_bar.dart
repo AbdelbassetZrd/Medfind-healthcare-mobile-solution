@@ -14,14 +14,20 @@ class NavigationBarExample extends StatefulWidget {
 
 class _NavigationBarExampleState extends State<NavigationBarExample> {
   int _currentIndex = 2;
+    TextEditingController myMedController = TextEditingController(text: "");
+  late final List<Widget> _pages;
 
-  final List<Widget> _pages = [
-    Ordonancespage(),
-    map(),
-    Homepage(),
-    Medicinespage(),
-    EditProfilePage(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _pages = [
+      Ordonancespage(),
+      map(Medcontroller: myMedController), // fixed class name + param
+      Homepage(),
+      Medicinespage(),
+      EditProfilePage(),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {

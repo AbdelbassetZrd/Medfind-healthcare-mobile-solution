@@ -3,11 +3,13 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:medifind/models/Pharmacies.dart';
+import 'package:medifind/presentation/pages/Screen/navigation_bar.dart';
 import 'package:medifind/providers/pharmacies_provider.dart';
 import 'package:provider/provider.dart';
 
 class map extends StatefulWidget {
-  const map({super.key});
+  final TextEditingController Medcontroller ;
+  const map({super.key,required this.Medcontroller});
 
   @override
   State<map> createState() => _mapState();
@@ -38,7 +40,7 @@ class _mapState extends State<map> {
     return await Geolocator.getCurrentPosition();
   }
 
-  TextEditingController Medcontroller = TextEditingController();
+
   late Future<Position> _positionFuture;
 
   @override
@@ -52,7 +54,7 @@ class _mapState extends State<map> {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
     final provider = Provider.of<pharmaciesprovider>(context);
-    context.read<pharmaciesprovider>().serchbybrandname(sbname: Medcontroller.text);
+    context.read<pharmaciesprovider>().serchbybrandname(sbname: widget.Medcontroller.text);
     provider.getDatafromAPI();
     List<Pharmacies> pharmaciess = provider.pharmacie;
     String eror = provider.error;
@@ -83,7 +85,20 @@ class _mapState extends State<map> {
                       ? _buildBaseMap(position)
                       : _buildMapWithPharmacies(position, pharmaciess),
                 ),
-
+                Positioned(
+                  top: screenHeight * 0.02,
+                  left: screenWidth * 0.03,
+                  child: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_back, color: Colors.black),
+                      onPressed: () {
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> NavigationBarExample(
+                        )));
+                      },
+                    ),
+                  ),
+                ),
                 // Search Bar - improved positioning and sizing
                 Positioned(
                   top: screenHeight * 0.07,
@@ -105,7 +120,7 @@ class _mapState extends State<map> {
                           SizedBox(width: screenWidth * 0.05),
                           Expanded(
                             child: TextField(
-                              controller: Medcontroller,
+                              controller:  widget.Medcontroller,
                               decoration: InputDecoration(
                                 hintText: 'Search for medicaments',
                                 border: InputBorder.none,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:medifind/presentation/pages/Screen/map.dart';
 import 'package:medifind/static/color.dart';
 import 'package:medifind/models/prescriptions.dart';
 import 'package:provider/provider.dart';
@@ -83,7 +84,7 @@ class _OrdonancespageState extends State<Ordonancespage> {
                           child: ListView.builder(
                             itemCount: prescriptions.length,
                             itemBuilder: (context, index) {
-                              final p = prescriptions[index];
+                              final p = prescriptions.reversed.toList()[index];
                               return Card(
                                 color: Color(0xFFFFFBF7), // Off-white/cream
                                 margin: EdgeInsets.all(padding * 0.5),
@@ -177,14 +178,24 @@ class _OrdonancespageState extends State<Ordonancespage> {
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: p.medicines.map((med) => Padding(
                                                     padding: EdgeInsets.symmetric(vertical: 2),
-                                                    child: Text(
-                                                      med.brandName,
-                                                      style: TextStyle(
-                                                        fontSize: screenWidth * 0.045,
-                                                        color: AppColor.color6, // Dark warm brown
-                                                        fontWeight: FontWeight.w500,
+                                                    child: TextButton(
+                                                      onPressed: () {
+                                                        Navigator.pushReplacement(
+                                                          context,
+                                                          MaterialPageRoute(
+                                                            builder: (context) => map(Medcontroller: TextEditingController(text: med.brandName)),
+                                                          ),
+                                                        );
+                                                      },
+                                                      child: Text(
+                                                        med.brandName,
+                                                        style: TextStyle(
+                                                          fontSize: screenWidth * 0.045,
+                                                          color: AppColor.color6, // Dark warm brown
+                                                          fontWeight: FontWeight.w500,
+                                                        ),
                                                       ),
-                                                    ),
+                                                    )
                                                   )).toList(),
                                                 ),
                                               ),

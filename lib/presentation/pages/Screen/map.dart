@@ -60,6 +60,7 @@ class _mapState extends State<map> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: SafeArea(
+        top: false,
         child: FutureBuilder<Position>(
           future: _positionFuture,
           builder: (context, snapshot) {
@@ -74,92 +75,46 @@ class _mapState extends State<map> {
             final position = snapshot.data!;
             return Stack(
               children: [
-                // Map Container
-                Positioned(
-                  top: screenHeight * 0.1,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
+                // Map Container - now takes full available space
+                Positioned.fill(
                   child: provider.isLoading
                       ? const Center(child: CircularProgressIndicator())
                       : eror.isNotEmpty
-                      ? FlutterMap(
-                    options: MapOptions(
-                      initialCenter: LatLng(position.latitude, position.longitude),
-                      initialZoom: 13,
-                    ),
-                    children: [
-                      TileLayer(
-                        urlTemplate: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                        subdomains: ['a', 'b', 'c'],
-                      ),
-                      MarkerLayer(
-                        markers: [
-                          Marker(
-                            point: LatLng(position.latitude, position.longitude),
-                            child: const Icon(
-                              Icons.location_pin,
-                              color: Colors.blue,
-                              size: 40,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  )
-                      : FlutterMap(
-                    options: MapOptions(
-                      initialCenter: LatLng(position.latitude, position.longitude),
-                      initialZoom: 13,
-                    ),
-                    children: [
-                      TileLayer(
-                        urlTemplate: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                        subdomains: ['a', 'b', 'c'],
-                      ),
-                      MarkerLayer(
-                        markers: [
-                          Marker(
-                            point: LatLng(position.latitude, position.longitude),
-                            child: const Icon(
-                              Icons.location_pin,
-                              color: Colors.blue,
-                              size: 40,
-                            ),
-                          ),
-                          ...pharmaciess.map((pharmacy) => Marker(
-                            point: LatLng(pharmacy.coordinates.lat, pharmacy.coordinates.lng),
-                            child: const Icon(
-                              Icons.location_pin,
-                              color: Colors.redAccent,
-                              size: 40,
-                            ),
-                          )),
-                        ],
-                      ),
-                    ],
-                  ),
+                      ? _buildBaseMap(position)
+                      : _buildMapWithPharmacies(position, pharmaciess),
                 ),
 
-                // Search Bar
+                // Search Bar - improved positioning and sizing
                 Positioned(
-                  top: 30,
+                  top: screenHeight * 0.07,
                   left: screenWidth * 0.05,
                   right: screenWidth * 0.05,
                   child: Material(
                     elevation: 10,
                     borderRadius: BorderRadius.circular(30),
                     child: Container(
-                      height: 40,
-                      width: 360,
-                      child: TextField(
-                        controller: Medcontroller,
-                        decoration: InputDecoration(
-                          hintText: 'Search for medicaments',
-                          prefixIcon: Icon(Icons.search),
-                          border: InputBorder.none,
-                          contentPadding: EdgeInsets.symmetric(vertical: 10),
-                        ),
+                      height: screenHeight * 0.06,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(30),
+                        color: Colors.white,
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.04),
+                      child: Row(
+                        children: [
+                          Icon(Icons.search, size: screenWidth * 0.06),
+                          SizedBox(width: screenWidth * 0.05),
+                          Expanded(
+                            child: TextField(
+                              controller: Medcontroller,
+                              decoration: InputDecoration(
+                                hintText: 'Search for medicaments',
+                                border: InputBorder.none,
+                                contentPadding: EdgeInsets.only(bottom: screenHeight * 0.015),
+                              ),
+                              style: TextStyle(fontSize: screenWidth * 0.04),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -169,6 +124,68 @@ class _mapState extends State<map> {
           },
         ),
       ),
+    );
+  }
+
+  Widget _buildBaseMap(Position position) {
+    return FlutterMap(
+      options: MapOptions(
+        initialCenter: LatLng(position.latitude, position.longitude),
+        initialZoom: 13,
+      ),
+      children: [
+        TileLayer(
+          urlTemplate: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+          subdomains: ['a', 'b', 'c'],
+        ),
+        MarkerLayer(
+          markers: [
+            Marker(
+              point: LatLng(position.latitude, position.longitude),
+              child: Icon(
+                Icons.location_pin,
+                color: Colors.blue,
+                size: 40,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMapWithPharmacies(Position position, List<Pharmacies> pharmaciess) {
+    return FlutterMap(
+      options: MapOptions(
+        initialCenter: LatLng(position.latitude, position.longitude),
+        initialZoom: 13,
+      ),
+      children: [
+        TileLayer(
+          urlTemplate: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+          subdomains: ['a', 'b', 'c'],
+        ),
+        MarkerLayer(
+          markers: [
+            Marker(
+              point: LatLng(position.latitude, position.longitude),
+              child: const Icon(
+                Icons.location_pin,
+                color: Colors.blue,
+                size: 40,
+              ),
+            ),
+            ...pharmaciess.map((pharmacy) => Marker(
+              point: LatLng(pharmacy.coordinates.lat, pharmacy.coordinates.lng),
+              child: const Icon(
+                Icons.location_pin,
+                color: Colors.redAccent,
+                size: 40,
+              ),
+            )),
+          ],
+        ),
+      ],
     );
   }
 }

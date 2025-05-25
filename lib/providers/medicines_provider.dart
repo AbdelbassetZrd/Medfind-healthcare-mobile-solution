@@ -19,8 +19,7 @@ class MedicinesProvider extends ChangeNotifier {
 
   Future<void> getDatafromAPI() async {
     try {
-      String api =
-          "http://172.20.10.4:3000/api/medicines/getMedicines?brandName=$brandname";
+      String api = "http://192.168.223.230:3000/api/medicines/getMedicines?brandName=$brandname";
       /*String api ="";
       if(
       brandname==""
@@ -77,8 +76,8 @@ class familleProvider extends ChangeNotifier {
 
   Future<void> getDatafromAPI() async {
     try {
-      String api =
-          "http://172.20.10.4:3000/api/medicines/search?genericName=$familyname &brandName=$brandname ";
+      String api = "http://192.168.223.230:3000/api/medicines/search?genericName=$familyname &brandName=$brandname ";
+
       http.Response response = await http.get(Uri.parse(api));
 
       if (response.statusCode == 200) {

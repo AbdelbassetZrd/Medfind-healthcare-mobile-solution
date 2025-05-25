@@ -38,9 +38,9 @@ class _TodoListPageState extends State<TodoListPage> {
     final horizontalPadding = screenWidth * 0.04;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0A2855),
+      backgroundColor: AppColor.color1,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF7C9CD9),
+        backgroundColor: AppColor.color6,
         elevation: 0,
         title: const Text(
           "To Do List",
@@ -72,25 +72,25 @@ class _TodoListPageState extends State<TodoListPage> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFF7C9CD9),
+        backgroundColor: AppColor.color6,
         child: const Icon(Icons.add, color: Colors.white),
         onPressed: () => _showAddTaskDialog(context),
       ),
     );
   }
 
+// if the page is empty ===============
   Widget _buildEmptyState() {
-    // Page Emtpy
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Lottie.asset('assets/tudolist.json'),
           Text(
-            "No tasks yet!",
+            "No tasks yet !",
             style: TextStyle(
               fontSize: 24,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.bold, 
               color: Colors.white,
             ),
           ),
@@ -443,7 +443,6 @@ class TodoItem {
   });
 }
 
-// Enum for Todo categories
 enum TodoCategory {
   medication,
   healthCheck,

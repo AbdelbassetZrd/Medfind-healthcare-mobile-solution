@@ -7,7 +7,7 @@ class AuthService {
 
   Future<bool> signupAndSendOtp(User user,
       {String phone = '', String role = 'user'}) async {
-    final url = Uri.parse('http://172.20.10.3:3000/api/users/signup');
+    final url = Uri.parse('http://192.168.176.229:3000/api/users/signup');
 
     final Map<String, dynamic> requestBody = user.toJson()
       ..addAll({
@@ -35,7 +35,7 @@ class AuthService {
   }
 
   Future<bool> verifyOtp(String email, String otp) async {
-    final url = Uri.parse('http://172.20.10.3:3000/api/users/verify-otp');
+    final url = Uri.parse('http://192.168.176.229:3000/api/users/verify-otp');
 
     try {
       final response = await http.post(
@@ -60,7 +60,7 @@ class AuthService {
     }
   }
 
-  final String baseUrl = "http://172.20.10.3:3000/api/users";
+  final String baseUrl = "http://192.168.176.229:3000/api/users";
 
   Future<bool> resendOtp(String email) async {
     final response = await http.post(
@@ -75,7 +75,7 @@ class AuthService {
 
 class AuthService2 {
 
-  final String baseUrl = 'http://192.168.223.230:3000/api/users/login';
+  final String baseUrl = 'http://192.168.176.229:3000/api/users/login';
 
 
   Future<String?> signIn(User2 user) async {
@@ -124,7 +124,7 @@ class AuthService2 {
 }
 
 class ApiService {
-  final String baseUrl = 'http://172.20.10.3:3000';
+  final String baseUrl = 'http://192.168.176.229:3000';
 
   Future<Map<String, dynamic>> getUserProfile(String token) async {
     final response = await http.get(
@@ -147,7 +147,7 @@ class ApiService {
 }
 
 class AuthService3 {
-  final String baseUrl = 'http://172.20.10.3:3000/api/users';
+  final String baseUrl = 'http://192.168.176.229:3000/api/users';
 
   Future<String?> forgotPassword(String email) async {
     final url = Uri.parse('$baseUrl/forgotPassword');

@@ -121,19 +121,19 @@ class _HomepageState extends State<Homepage> {
                       ),
                       SizedBox(height: screenWidth * 0.08),
                       Text(
-                        "Doctor name : ${prescriptions[0].doctor.firstName} ${prescriptions[0].doctor.lastName}",
+                        "Doctor name : ${prescriptions.last.doctor.firstName} ${prescriptions[0].doctor.lastName}",
                         style: TextStyle(fontSize: screenWidth * 0.035),
                       ),
                       Text(
-                        "Date : ${prescriptions[0].createdAt}",
+                        "Date : ${prescriptions.last.createdAt}",
                         style: TextStyle(fontSize: screenWidth * 0.035),
                       ),
                       Text(
-                        'Email: ${prescriptions[0].doctor.email}',
+                        'Email: ${prescriptions.last.doctor.email}',
                         style: TextStyle(fontSize: screenWidth * 0.035),
                       ),
                       Text(
-                        'Phone: ${prescriptions[0].doctor.id}',
+                        'Phone: ${prescriptions.last.doctor.id}',
                         style: TextStyle(fontSize: screenWidth * 0.035),
                       ),
                       SizedBox(height: screenHeight * 0.01),
@@ -151,7 +151,7 @@ class _HomepageState extends State<Homepage> {
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: prescriptions[0].medicines
+                          children: prescriptions.last.medicines
                               .map((med) => Text(
                             med.brandName,
                             style: TextStyle(

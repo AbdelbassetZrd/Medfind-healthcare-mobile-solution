@@ -54,7 +54,7 @@ class pharmaciesprovider extends ChangeNotifier {
           return;
         }
       Position position = await _determinePosition();
-      String api ="http://192.168.223.229:3000/api/pharmacies/searchMedic?medicineName=$brandname &userLng=${position.longitude}&userLat=${position.latitude}&radius=99";
+      String api ="http://192.168.223.230:3000/api/pharmacies/searchMedic?medicineName=$brandname &userLng=${position.longitude}&userLat=${position.latitude}&radius=99";
           /*"http://192.168.223.229:3000/api/medicines/getMedicines?brandName=$brandname";*/
       http.Response response = await http.get(Uri.parse(api),
         headers: {

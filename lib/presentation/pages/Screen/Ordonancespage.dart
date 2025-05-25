@@ -4,6 +4,7 @@ import 'package:medifind/static/color.dart';
 import 'package:medifind/models/prescriptions.dart';
 import 'package:provider/provider.dart';
 import '../../../providers/prescription_provider.dart';
+
 class Ordonancespage extends StatefulWidget {
   const Ordonancespage({super.key});
 
@@ -37,14 +38,14 @@ class _OrdonancespageState extends State<Ordonancespage> {
     return Container(
       height: screenHeight,
       decoration: BoxDecoration(
-        color: AppColor.color1,
+        color: AppColor.color1, // Keep original background
       ),
       child: Stack(
         children: [
           Container(
             height: screenHeight * 0.3,
             decoration: BoxDecoration(
-              color: AppColor.color6,
+              color: AppColor.color6, // Keep original background
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(40)),
             ),
             child: Stack(
@@ -62,54 +63,74 @@ class _OrdonancespageState extends State<Ordonancespage> {
             top: screenWidth * 0.125,
             left: screenWidth * 0.04,
             right: screenWidth * 0.03,
-            child: provider.isLoading?Center(child: Text("",style: TextStyle(color: Colors.pink),)):provider.error.isNotEmpty?Text(provider.error):ClipRRect(
+            child: provider.isLoading?Center(child: Text("",style: TextStyle(color: Color(0xFFD4A574)),)):provider.error.isNotEmpty?Text(provider.error):ClipRRect(
               child: Positioned(
-                height: screenHeight * 0.765,
-                child: Column(
-                      children: [
-                        Center(
-                          child: Text(
-                            "My Prescriptions",
-                            style: TextStyle(
-                              fontFamily: "Gilroy-Bold",
-                              fontSize: 30,
-                              color: Color(0xFFE2CADB),
-                            ),
+                  height: screenHeight * 0.765,
+                  child: Column(
+                    children: [
+                      Center(
+                        child: Text(
+                          "My Prescriptions",
+                          style: TextStyle(
+                            fontFamily: "Gilroy-Bold",
+                            fontSize: 30,
+                            color: Color(0xFFFFFBF7), // Warm white
                           ),
                         ),
-                        Container(
+                      ),
+                      Container(
                           height: screenHeight * 0.838,
                           child: ListView.builder(
-                              itemCount: prescriptions.length,
-                              itemBuilder: (context, index) {
-                                final p = prescriptions[index];
-                                return Card(
-                                  color: Colors.blue[100],
-                                  margin: EdgeInsets.all(padding * 0.5),
-                                  child: Column(
-                                    children: [
-                                      ListTile(
-                                        contentPadding: EdgeInsets.symmetric(horizontal: padding),
-                                        title: Text(
-                                          p.createdAt,
-                                          style: TextStyle(fontSize: screenWidth * 0.045),
+                            itemCount: prescriptions.length,
+                            itemBuilder: (context, index) {
+                              final p = prescriptions[index];
+                              return Card(
+                                color: Color(0xFFFFFBF7), // Off-white/cream
+                                margin: EdgeInsets.all(padding * 0.5),
+                                elevation: 2,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Column(
+                                  children: [
+                                    ListTile(
+                                      contentPadding: EdgeInsets.symmetric(horizontal: padding),
+                                      title: Text(
+                                        p.createdAt,
+                                        style: TextStyle(
+                                          fontSize: screenWidth * 0.045,
+                                          color: AppColor.color6, // Warm brown
+                                          fontWeight: FontWeight.w600,
                                         ),
-                                        subtitle: Text(
-                                          p.doctor.firstName,
-                                          style: TextStyle(fontSize: screenWidth * 0.04),
-                                        ),
-                                        trailing: Icon(
-                                          _expanded[index] ? Icons.expand_less : Icons.expand_more,
-                                          size: screenWidth * 0.06,
-                                        ),
-                                        onTap: () {
-                                          setState(() {
-                                            _expanded[index] = !_expanded[index];
-                                          });
-                                        },
                                       ),
-                                      if (_expanded[index])
-                                        Padding(
+                                      subtitle: Text(
+                                        p.doctor.firstName,
+                                        style: TextStyle(
+                                          fontSize: screenWidth * 0.04,
+                                          color: Color(0xFFD4A574), // Light beige
+                                        ),
+                                      ),
+                                      trailing: Icon(
+                                        _expanded[index] ? Icons.expand_less : Icons.expand_more,
+                                        size: screenWidth * 0.06,
+                                        color: Color(0xFFB8956A), // Medium beige
+                                      ),
+                                      onTap: () {
+                                        setState(() {
+                                          _expanded[index] = !_expanded[index];
+                                        });
+                                      },
+                                    ),
+                                    if (_expanded[index])
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          color: Color(0xFFFAF8F5), // Very light beige
+                                          borderRadius: BorderRadius.only(
+                                            bottomLeft: Radius.circular(12),
+                                            bottomRight: Radius.circular(12),
+                                          ),
+                                        ),
+                                        child: Padding(
                                           padding: EdgeInsets.symmetric(
                                             horizontal: padding,
                                             vertical: padding * 0.5,
@@ -119,50 +140,75 @@ class _OrdonancespageState extends State<Ordonancespage> {
                                             children: [
                                               Text(
                                                 'Email: ${p.doctor.email}',
-                                                style: TextStyle(fontSize: screenWidth * 0.035),
+                                                style: TextStyle(
+                                                  fontSize: screenWidth * 0.035,
+                                                  color: Colors.black, // Warm brown
+                                                ),
                                               ),
                                               Text(
                                                 'Phone: ${p.doctor.id}',
-                                                style: TextStyle(fontSize: screenWidth * 0.035),
+                                                style: TextStyle(
+                                                  fontSize: screenWidth * 0.035,
+                                                  color:  Colors.black, // Warm brown
+                                                ),
                                               ),
                                               SizedBox(height: screenHeight * 0.01),
                                               Text(
                                                 'Medications:',
-                                                style: TextStyle(fontWeight: FontWeight.bold),
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Color(0xFF6B5B4F), // Dark warm brown
+                                                  fontSize: screenWidth * 0.04,
+                                                ),
                                               ),
                                               Container(
                                                 width: screenWidth,
                                                 padding: EdgeInsets.all(padding * 0.5),
                                                 margin: EdgeInsets.only(top: padding * 0.5),
                                                 decoration: BoxDecoration(
-                                                  color: Colors.pink[100],
+                                                  color: Color(0xFFF5F1EC), // Light warm beige
                                                   borderRadius: BorderRadius.circular(10),
+                                                  border: Border.all(
+                                                    color: Color(0xFFE8DDD4), // Soft beige border
+                                                    width: 1,
+                                                  ),
                                                 ),
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: p.medicines.map((med) => Text(
-                                                    med.brandName,
-                                                    style: TextStyle(fontSize: screenWidth * 0.05),
-                                                  ))
-                                                      .toList(),
+                                                  children: p.medicines.map((med) => Padding(
+                                                    padding: EdgeInsets.symmetric(vertical: 2),
+                                                    child: Text(
+                                                      med.brandName,
+                                                      style: TextStyle(
+                                                        fontSize: screenWidth * 0.045,
+                                                        color: AppColor.color6, // Dark warm brown
+                                                        fontWeight: FontWeight.w500,
+                                                      ),
+                                                    ),
+                                                  )).toList(),
                                                 ),
                                               ),
                                               SizedBox(height: screenHeight * 0.01),
                                               Text(
                                                 'We appreciate your confidence.',
-                                                style: TextStyle(fontSize: screenWidth * 0.035),
+                                                style: TextStyle(
+                                                  fontSize: screenWidth * 0.035,
+                                                  color: Colors.black, // Medium beige
+                                                  fontStyle: FontStyle.italic,
+                                                ),
                                               ),
                                             ],
                                           ),
                                         ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            )
-                          ),
-                      ],
-                    )
+                                      ),
+                                  ],
+                                ),
+                              );
+                            },
+                          )
+                      ),
+                    ],
+                  )
               ),
             ),
           ),

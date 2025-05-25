@@ -42,16 +42,11 @@ class Doctor {
 
   factory Doctor.fromJson(Map<String, dynamic> json) {
     return Doctor(
-      id: json["_id"]??'',
-      firstName: json["Firstname"]??'',
-      lastName: json["Lastname"]??'',
-      email: json["email"]??'',
+      id: json["_id"]??"",
+      firstName: json["Firstname"]??"",
+      lastName: json["Lastname"]??"",
+      email: json["email"]??"",
       agreeToTerms: json["agreeToTerms"]??false,
     );
   }
 }
-
-  // Print out some values to check the result
-  /*print("Status: ${prescriptionResponse.status}")
-  print("First prescription doctor: ${prescriptionResponse.data.prescriptions[0].doctor.firstName} ${prescriptionResponse.data.prescriptions[0].doctor.lastName}");
-  print("First prescription medicines count: ${prescriptionResponse.data.prescriptions[1].medicines.length}");*/

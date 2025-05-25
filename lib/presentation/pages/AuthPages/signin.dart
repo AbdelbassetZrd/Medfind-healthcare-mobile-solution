@@ -18,7 +18,7 @@ class Signin extends StatefulWidget {
 class _LoginState extends State<Signin> {
   TextEditingController emailcontroller = TextEditingController();
   TextEditingController passwordcontroller = TextEditingController();
-  final AuthService2 _authService = AuthService2();
+  final AuthService _authService = AuthService();
   bool rememberMe = false;
   bool _isLoading = false;
   String? emailError;
@@ -26,7 +26,6 @@ class _LoginState extends State<Signin> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: AppColor.color1,
       body: Center(
@@ -67,26 +66,6 @@ class _LoginState extends State<Signin> {
                         label: "Password ",
                         prefix: Icon(Icons.lock),
                       ),
-                      Row(
-                        children: [
-                          Transform.scale(
-                              scale: 1,
-                              child: Checkbox(
-                                value: rememberMe,
-                                checkColor: AppColor.color1,
-                                activeColor: AppColor.color6,
-                                onChanged: (value) {
-                                  setState(() {
-                                    rememberMe = value!;
-                                  });
-                                },
-                              )),
-                          Text(
-                            "remember me for 30 days",
-                            style: TextStyle(color: AppColor.color6),
-                          )
-                        ],
-                      ),
                       Container(
                         margin: EdgeInsets.only(bottom: 20),
                         height: 40,
@@ -111,13 +90,11 @@ class _LoginState extends State<Signin> {
                                     passwordError = null;
                                   });
 
-                                
                                   final user = User2(
                                     email: emailcontroller.text.trim(),
                                     password: passwordcontroller.text.trim(),
                                   );
 
-                              
                                   final String? token =
                                       await _authService.signIn(user);
 

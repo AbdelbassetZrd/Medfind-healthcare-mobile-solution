@@ -1,8 +1,6 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:medifind/presentation/pages/AuthPages/resetpassword.dart';
-
 import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/services/Authservice.dart';
@@ -247,7 +245,7 @@ class _CheckemailState extends State<Checkemail> {
                         navigation: () async {
                           if (widget.isForPasswordReset) {
                             final authService =
-                                AuthService3(); // the forgotPassword class
+                                AuthService(); // the forgotPassword class
                             final message =
                                 await authService.forgotPassword(widget.email);
 

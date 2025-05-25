@@ -15,6 +15,8 @@ class Forgotpassword extends StatefulWidget {
 
 class _ForgotpasswordState extends State<Forgotpassword> {
   TextEditingController forgotcontroller = TextEditingController();
+  String? _errorText;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,6 +67,7 @@ class _ForgotpasswordState extends State<Forgotpassword> {
                   ),
                 ),
                 Textfieldapp(
+                  errorText: _errorText,
                   width: double.infinity,
                   controller: forgotcontroller,
                   hint: "Enter your email adress...",
@@ -76,14 +79,15 @@ class _ForgotpasswordState extends State<Forgotpassword> {
                   height: 40,
                   width: double.infinity,
                   child: Ebotton(
-                      text: Text(
-                        "reset password",
-                        style: TextStyle(
-                            color: AppColor.color1,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 17),
-                      ),
-                      navigation: () {}),
+                    text: Text(
+                      "reset password",
+                      style: TextStyle(
+                          color: AppColor.color1,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 17),
+                    ),
+                    navigation: () {},
+                  ),
                 ),
               ],
             ),

@@ -111,18 +111,15 @@ class _LoginState extends State<Signin> {
                                     passwordError = null;
                                   });
 
-                                  User2 user = User2(
-                                    email: emailcontroller.text,
-                                    password: passwordcontroller.text,
+                                
+                                  final user = User2(
+                                    email: emailcontroller.text.trim(),
+                                    password: passwordcontroller.text.trim(),
                                   );
 
-                                  // Attempt to sign in and get the token
-                                  String? token = await _authService.signIn(
-                                    User2(
-                                      email: emailcontroller.text,
-                                      password: passwordcontroller.text,
-                                    ),
-                                  );
+                              
+                                  final String? token =
+                                      await _authService.signIn(user);
 
                                   setState(() {
                                     _isLoading = false;

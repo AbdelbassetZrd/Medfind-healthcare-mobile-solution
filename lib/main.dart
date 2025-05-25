@@ -33,7 +33,7 @@ class MedifindApp extends StatelessWidget {
           initialRoute: '/',
           routes: {
             '/': (context) => SplashScreen(),
-            '/home': (context) => Onboarding(), // your main screen
+            '/home': (context) => Onboarding(), 
           },
         ));
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medifind/models/user.dart';
+import 'package:medifind/presentation/pages/AuthPages/checkemail.dart';
 import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
 import 'package:medifind/presentation/widgets/textfieldapp.dart';
@@ -37,7 +38,10 @@ class _LoginState extends State<Signup> {
       );
 
       final authService = AuthService();
-      final success = await authService.signUp(user);
+      final success = await authService.signupAndSendOtp(
+        user,
+        phone: '0000000000',
+      );
 
       if (!mounted) return;
 
@@ -48,11 +52,12 @@ class _LoginState extends State<Signup> {
       );
 
       if (success) {
-        Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => Signin(),
-            ));
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => Checkemail(email: emailController.text, isForPasswordReset: false),
+          ),
+        );
       }
     } catch (e) {
       if (!mounted) return;

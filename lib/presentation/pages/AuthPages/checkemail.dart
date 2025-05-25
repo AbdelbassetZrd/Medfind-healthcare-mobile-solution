@@ -1,13 +1,22 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:medifind/presentation/pages/AuthPages/forgotpassword.dart';
+import 'package:medifind/presentation/pages/AuthPages/resetpassword.dart';
+
+import 'package:medifind/presentation/pages/AuthPages/signin.dart';
 import 'package:medifind/presentation/widgets/botton.dart';
+import 'package:medifind/services/Authservice.dart';
 import 'package:medifind/static/color.dart';
 
 class Checkemail extends StatefulWidget {
   final String email;
+  final bool isForPasswordReset;
 
-  const Checkemail({super.key, required this.email});
+  const Checkemail({
+    Key? key,
+    required this.email,
+    required this.isForPasswordReset,
+  }) : super(key: key);
   @override
   State<Checkemail> createState() => _CheckemailState();
 }
@@ -16,6 +25,8 @@ class _CheckemailState extends State<Checkemail> {
   final List<TextEditingController> _controllers =
       List.generate(6, (_) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
+
+  bool isVerifying = false;
 
   @override
   void initState() {
@@ -40,6 +51,58 @@ class _CheckemailState extends State<Checkemail> {
       FocusScope.of(context).requestFocus(_focusNodes[index - 1]);
       _controllers[index - 1].clear();
     }
+  }
+
+  Future<void> _verifyOtp() async {
+    final otp = _controllers.map((c) => c.text).join();
+
+    if (otp.length != 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please enter a 6-digit OTP")),
+      );
+      return;
+    }
+
+    setState(() {
+      isVerifying = true;
+    });
+
+    final authService = AuthService();
+    final success = await authService.verifyOtp(widget.email, otp);
+
+    if (!mounted) return;
+
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("OTP Verified!")),
+      );
+
+      if (widget.isForPasswordReset) {
+        // Navigate to reset password page
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => Resetpassword(),
+          ),
+        );
+      } else {
+        // Navigate to signin page
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => Signin(),
+          ),
+        );
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Invalid or expired OTP")),
+      );
+    }
+
+    setState(() {
+      isVerifying = false;
+    });
   }
 
   @override
@@ -75,21 +138,39 @@ class _CheckemailState extends State<Checkemail> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        child: Text(
-                          "Check your email ",
-                          style: TextStyle(
-                              color: AppColor.color6,
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold),
-                        ),
+                      Text(
+                        "Check your email ",
+                        style: TextStyle(
+                            color: AppColor.color6,
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold),
                       ),
                       Container(
                         margin: EdgeInsetsDirectional.symmetric(vertical: 10),
-                        child: Text(
-                          "We sent a reset link to ${widget.email}. Enter the 6 digit code mentioned in the email.",
-                          style: TextStyle(
-                            color: AppColor.color6,
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              const TextSpan(
+                                text: "We sent a reset link to ",
+                                style: TextStyle(
+                                  color: AppColor.color6,
+                                ),
+                              ),
+                              TextSpan(
+                                text: widget.email,
+                                style: TextStyle(
+                                  color: AppColor.color4,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const TextSpan(
+                                text:
+                                    ". Enter the 6 digit code mentioned in the email.",
+                                style: TextStyle(
+                                  color: AppColor.color6,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -136,15 +217,22 @@ class _CheckemailState extends State<Checkemail> {
                   margin: EdgeInsets.symmetric(vertical: 20),
                   height: 40,
                   width: double.infinity,
-                  child: Ebotton(
-                      text: Text(
-                        "Verfify code",
-                        style: TextStyle(
-                            color: AppColor.color1,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 17),
-                      ),
-                      navigation: () {}),
+                  child: isVerifying
+                      ? Center(
+                          child: CircularProgressIndicator(
+                            color: AppColor.color4,
+                          ),
+                        )
+                      : Ebotton(
+                          text: Text(
+                            "Verify code",
+                            style: TextStyle(
+                                color: AppColor.color1,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 17),
+                          ),
+                          navigation: _verifyOtp,
+                        ),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -155,14 +243,35 @@ class _CheckemailState extends State<Checkemail> {
                     ),
                     Tbotton(
                         color: AppColor.color4,
-                        text: "Resend email",
-                        navigation: () {
-                          Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => Forgotpassword(),
-                              ));
-                        })
+                        text: "Resend OTP",
+                        navigation: () async {
+                          if (widget.isForPasswordReset) {
+                            final authService =
+                                AuthService3(); // the forgotPassword class
+                            final message =
+                                await authService.forgotPassword(widget.email);
+
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(message == null
+                                    ? 'OTP resent to your email'
+                                    : message),
+                              ),
+                            );
+                          } else {
+                            final authService = AuthService();
+                            final success =
+                                await authService.resendOtp(widget.email);
+
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(success
+                                    ? 'OTP resent to your email'
+                                    : 'Failed to resend OTP. Try again later.'),
+                              ),
+                            );
+                          }
+                        }),
                   ],
                 )
               ],

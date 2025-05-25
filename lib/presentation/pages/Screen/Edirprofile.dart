@@ -41,7 +41,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     super.dispose();
   }
 
-  final ApiService apiService = ApiService();
+  final AuthService apiService = AuthService();
   bool _isLoading = true;
   @override
   void initState() {
@@ -51,7 +51,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   Future<void> _loadUserProfile() async {
     try {
-      final token = await AuthService2().getToken();
+      final token = await AuthService().getToken();
       if (token == null) {
         throw Exception('No token found');
       }
@@ -106,7 +106,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               ),
             );
             if (shouldLogout == true) {
-              final authService = AuthService2();
+              final authService = AuthService();
               await authService.logout();
               Navigator.pushAndRemoveUntil(
                 context,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:medifind/presentation/pages/Screen/servicespages.dart/Tudolist.dart';
-import 'package:medifind/presentation/pages/Screen/servicespages.dart/remiderpage.dart';
+import 'package:medifind/presentation/pages/Screen/servicespages/Tudolist.dart';
+import 'package:medifind/presentation/pages/Screen/servicespages/remiderpage.dart';
 import 'package:medifind/static/color.dart';
 import 'package:provider/provider.dart';
 

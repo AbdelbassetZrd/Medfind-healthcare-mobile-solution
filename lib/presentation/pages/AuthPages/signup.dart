@@ -55,7 +55,8 @@ class _LoginState extends State<Signup> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => Checkemail(email: emailController.text, isForPasswordReset: false),
+            builder: (context) => Checkemail(
+                email: emailController.text, isForPasswordReset: false),
           ),
         );
       }
@@ -174,47 +175,6 @@ class _LoginState extends State<Signup> {
                                 builder: (context) => Signin(),
                               ));
                         },
-                      ),
-                      Row(
-                        children: const [
-                          Expanded(
-                            child: Divider(
-                              color: AppColor.color5,
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(10),
-                            child: Text(
-                              "OR",
-                              style: TextStyle(
-                                  fontSize: 17, color: AppColor.color5),
-                            ),
-                          ),
-                          Expanded(
-                            child: Divider(
-                              color: AppColor.color5,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Orbotton(
-                                navigation: () {},
-                                iconimage: "assets/google.png",
-                                text: "Sign up with Google"),
-                          ),
-                          SizedBox(
-                            width: 10,
-                          ),
-                          Expanded(
-                            child: Orbotton(
-                                navigation: () {},
-                                iconimage: "assets/Facebook.png",
-                                text: "Sign up with Facebook"),
-                          ),
-                        ],
                       ),
                     ],
                   ),

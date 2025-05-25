@@ -6,6 +6,7 @@ import 'package:medifind/models/prescriptions.dart';
 
 class PrescriptionProvider extends ChangeNotifier {
   static const api = "http://192.168.176.229:3000/api/users/myPrescriptions";
+
   bool isLoading = true;
   String error = "";
   List<Prescription> prescriptions = [];
